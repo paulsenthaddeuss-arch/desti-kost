@@ -1,0 +1,453 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="1. Auth &amp; Search Room" id="seq-auth-search">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1-title" value="Sequence Diagram 1: User Registration, Login &amp; Room Search (DestiKost)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="760" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Lifelines -->
+        <mxCell id="s1-u" value="Tenant (User)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="120" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-ui" value="Browser / Blade UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="250" y="65" width="140" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-auth" value="AuthController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="480" y="65" width="140" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-pub" value="PublicKosController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="710" y="65" width="150" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-db" value="Database (MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="960" y="65" width="150" height="720" as="geometry" />
+        </mxCell>
+
+        <!-- Alt Register / Login -->
+        <mxCell id="s1-alt" value="alt [New User vs Existing User]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=180;height=25;fillColor=none;strokeColor=#64748b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="135" width="1100" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="s1-m1" value="1: Open /register &amp; submit (name, email, phone, password)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="185" as="sourcePoint" />
+            <mxPoint x="320" y="185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m2" value="2: POST /register" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="210" as="sourcePoint" />
+            <mxPoint x="550" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m3" value="3: INSERT users (role='penyewa', is_verified=1)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="235" as="sourcePoint" />
+            <mxPoint x="1035" y="235" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m4" value="4: User record created &amp; session started" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1035" y="265" as="sourcePoint" />
+            <mxPoint x="550" y="265" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m5" value="5: Redirect to /penyewa/sewa-saya" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="290" as="sourcePoint" />
+            <mxPoint x="100" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m6" value="6: POST /login (email, password) -> Auth::attempt()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="335" as="sourcePoint" />
+            <mxPoint x="550" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m7" value="7: Redirect by role (admin -> /admin/dashboard, penyewa -> /penyewa/sewa-saya)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="365" as="sourcePoint" />
+            <mxPoint x="100" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Search Room -->
+        <mxCell id="s1-m8" value="8: Visit / with filters (search, room_type, status, facility_id)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="430" as="sourcePoint" />
+            <mxPoint x="320" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m9" value="9: GET / (index)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="460" as="sourcePoint" />
+            <mxPoint x="785" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m10" value="10: SELECT kos, rooms, facilities, reviews WHERE filters" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="785" y="490" as="sourcePoint" />
+            <mxPoint x="1035" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m11" value="11: Paginated Room list &amp; DestiKost profile" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1035" y="525" as="sourcePoint" />
+            <mxPoint x="785" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m12" value="12: Render public.index Blade view" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="785" y="555" as="sourcePoint" />
+            <mxPoint x="100" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m13" value="13: Click Detail Kamar -> GET /kamar/{room}" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="610" as="sourcePoint" />
+            <mxPoint x="785" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m14" value="14: Load Room + Facilities + DestiKost Info" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="785" y="640" as="sourcePoint" />
+            <mxPoint x="1035" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s1-m15" value="15: Display Room details &amp; 'Daftar Kamar' CTA" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="785" y="685" as="sourcePoint" />
+            <mxPoint x="100" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="2. Room Registration &amp; Approval" id="seq-booking-approval">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s2-title" value="Sequence Diagram 2: Room Registration &amp; Admin Approval (DestiKost)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="760" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-t" value="Tenant (Penyewa)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="120" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-bc" value="Penyewa\BookingController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="210" y="65" width="160" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-svc" value="BookingPaymentService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="430" y="65" width="160" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-db" value="Database (MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="660" y="65" width="150" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-ac" value="Admin\BookingController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="870" y="65" width="160" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-adm" value="Admin (DestiKost)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="65" width="130" height="740" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2-m1" value="1: GET /penyewa/booking/{room}" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="145" as="sourcePoint" />
+            <mxPoint x="290" y="145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m2" value="2: Render booking form (Alpine.js live price calculator)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="180" as="sourcePoint" />
+            <mxPoint x="90" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m3" value="3: POST /penyewa/booking (room_id, start_date, duration_months)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="220" as="sourcePoint" />
+            <mxPoint x="290" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m4" value="4: createApplication(tenant, room, data)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="255" as="sourcePoint" />
+            <mxPoint x="510" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m5" value="5: lockForUpdate(room), check status='tersedia', INSERT room_applications (status='pending')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="295" as="sourcePoint" />
+            <mxPoint x="735" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m6" value="6: RoomApplication saved" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="735" y="330" as="sourcePoint" />
+            <mxPoint x="510" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m7" value="7: Redirect /penyewa/sewa-saya (status: pending)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="365" as="sourcePoint" />
+            <mxPoint x="90" y="365" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s2-alt" value="alt [Admin Approves vs Rejects]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=190;height=25;fillColor=none;strokeColor=#64748b;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="405" width="1190" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="s2-m8" value="8: PATCH /admin/bookings/{id}/approve" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1155" y="455" as="sourcePoint" />
+            <mxPoint x="950" y="455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m9" value="9: approveApplication(application, admin)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="490" as="sourcePoint" />
+            <mxPoint x="510" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m10" value="10: UPDATE status='approved' &amp; INSERT payments (INV-YYYYMMDD-XXXX, status='unpaid')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="530" as="sourcePoint" />
+            <mxPoint x="735" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m11" value="11: Invoice ready on Sewa Saya" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="575" as="sourcePoint" />
+            <mxPoint x="1155" y="575" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m12" value="12: [Else] PATCH /admin/bookings/{id}/reject (rejection_reason)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1155" y="635" as="sourcePoint" />
+            <mxPoint x="950" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m13" value="13: UPDATE room_applications status='rejected', rejection_reason" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="510" y="675" as="sourcePoint" />
+            <mxPoint x="735" y="675" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2-m14" value="14: Rejection visible to Tenant" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="710" as="sourcePoint" />
+            <mxPoint x="1155" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="3. Payment &amp; Contract Activation" id="seq-payment-rental">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s3-title" value="Sequence Diagram 3: Payment Proof Upload, Verification &amp; Rental Activation (DestiKost)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="850" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-t" value="Tenant (Penyewa)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="25" y="65" width="120" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-pc" value="Penyewa\PaymentController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="190" y="65" width="170" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-svc" value="BookingPaymentService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="410" y="65" width="160" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-st" value="Storage (public disk)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="620" y="65" width="140" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-db" value="Database (MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="810" y="65" width="140" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-ap" value="Admin\PaymentController" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="65" width="160" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-adm" value="Admin (DestiKost)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="65" width="120" height="720" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-m1" value="1: POST /penyewa/pembayaran/{id} (method, proof file)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="85" y="150" as="sourcePoint" />
+            <mxPoint x="275" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m2" value="2: uploadPaymentProof(payment, file, data)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="275" y="185" as="sourcePoint" />
+            <mxPoint x="490" y="185" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m3" value="3: store('payments', 'public')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="220" as="sourcePoint" />
+            <mxPoint x="690" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m4" value="4: proof_path" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="250" as="sourcePoint" />
+            <mxPoint x="490" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m5" value="5: UPDATE payments SET status='pending', proof_path" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="285" as="sourcePoint" />
+            <mxPoint x="880" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m6" value="6: Redirect /penyewa/sewa-saya (waiting Admin verification)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="275" y="325" as="sourcePoint" />
+            <mxPoint x="85" y="325" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s3-m7" value="7: PATCH /admin/payments/{id}/verify (action='verify')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="390" as="sourcePoint" />
+            <mxPoint x="1080" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m8" value="8: verifyPayment(payment, admin, 'verify')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="425" as="sourcePoint" />
+            <mxPoint x="490" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m9" value="9: UPDATE payments SET status='verified', verified_at=now()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="465" as="sourcePoint" />
+            <mxPoint x="880" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m10" value="10: INSERT rentals (KTR-YYYYMMDD-XXXX, status='active')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="510" as="sourcePoint" />
+            <mxPoint x="880" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m11" value="11: UPDATE rooms SET status='terisi'" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="555" as="sourcePoint" />
+            <mxPoint x="880" y="555" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m12" value="12: Transaction committed" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="595" as="sourcePoint" />
+            <mxPoint x="490" y="595" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s3-m13" value="13: Payment verified, Contract active, Room occupied" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="640" as="sourcePoint" />
+            <mxPoint x="1270" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="4. Complaint &amp; Post-Rental Review" id="seq-complaint-review">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s4-title" value="Sequence Diagram 4: Complaint Handling &amp; Post-Rental Review (DestiKost)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="800" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-t" value="Tenant (Penyewa)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="30" y="65" width="120" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-cc" value="Penyewa\Complaint &amp; Review" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="220" y="65" width="180" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-db" value="Database (MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="490" y="65" width="150" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-ac" value="Admin\Rental &amp; ComplaintCtrl" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="730" y="65" width="180" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="s4-adm" value="Admin (DestiKost)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;size=45;" vertex="1" parent="1">
+          <mxGeometry x="990" y="65" width="130" height="720" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4-m1" value="1: POST /penyewa/rentals/{rental}/complaint (title, description)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="150" as="sourcePoint" />
+            <mxPoint x="310" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m2" value="2: Check rental.status=='active', INSERT complaints (status='open')" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="190" as="sourcePoint" />
+            <mxPoint x="565" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m3" value="3: Redirect back with confirmation" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="230" as="sourcePoint" />
+            <mxPoint x="90" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s4-m4" value="4: PATCH /admin/complaints/{id} (status='resolved', resolution_notes)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1055" y="290" as="sourcePoint" />
+            <mxPoint x="820" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m5" value="5: UPDATE complaints SET status='resolved', resolved_at=now()" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="330" as="sourcePoint" />
+            <mxPoint x="565" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s4-m6" value="6: PATCH /admin/rentals/{id}/complete" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1055" y="410" as="sourcePoint" />
+            <mxPoint x="820" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m7" value="7: UPDATE rentals SET status='completed' &amp; rooms SET status='tersedia'" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="455" as="sourcePoint" />
+            <mxPoint x="565" y="455" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="s4-m8" value="8: POST /penyewa/rentals/{rental}/review (rating 1-5, comment)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="540" as="sourcePoint" />
+            <mxPoint x="310" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m9" value="9: Validate rental.status=='completed' &amp; no existing review; INSERT reviews" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="585" as="sourcePoint" />
+            <mxPoint x="565" y="585" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s4-m10" value="10: Review saved &amp; displayed on DestiKost landing page" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="310" y="635" as="sourcePoint" />
+            <mxPoint x="90" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,820 @@
+"Test Case ID","Module","Test Scenario","Created By","Expected Result","Test Steps","Test Data","Executed By","Actual Result","Status","Attachments"
+,,,,,,,,,,
+"1","Home & Room Catalog","Load DestiKost landing page as guest","Group 5 - QA 2","Landing page displays DestiKost profile, facilities, and room list (HTTP 200)","1. Open browser
+2. Navigate to http://127.0.0.1:8000/
+3. Observe page content","URL: /","Group 5 - Dev 1","DestiKost landing page rendered with HTTP 200","Pass",""
+"2","Home & Room Catalog","Display available room counter badge","Group 5 - Dev 1","Badge shows exact available vs total rooms count","1. Open /
+2. Inspect hero badge count","Seeded: 8 available of 10 rooms","Group 5 - Dev 2","Badge displays 8 dari 10 Kamar Tersedia","Pass",""
+"3","Home & Room Catalog","Display DestiKost general facilities in hero","Group 5 - Dev 2","All shared DestiKost facilities appear as chips","1. Open /
+2. Check hero facilities section","Facilities: WiFi Fiber, Parkir, Dapur, CCTV, Laundry, Ruang Santai","Group 5 - QA 1","All 6 general facilities displayed","Pass",""
+"4","Home & Room Catalog","Display average rating & review count badge","Group 5 - QA 1","Hero displays average star rating from completed reviews","1. Open /
+2. Inspect rating badge in hero","Review: 5.0 (1 ulasan)","Group 5 - QA 2","Rating badge shows 5.0 (1 ulasan)","Pass",""
+"5","Home & Room Catalog","Search room by exact room number","Group 5 - QA 2","Only matching room card appears","1. Open /
+2. Enter ""101"" in Cari Kamar
+3. Click Cari","search=101","Group 5 - Dev 1","Room 101 card displayed","Pass",""
+"6","Home & Room Catalog","Search room by partial keyword in description","Group 5 - Dev 1","Rooms containing keyword in description appear","1. Open /
+2. Enter ""balkon"" in Cari Kamar
+3. Click Cari","search=balkon","Group 5 - Dev 2","Matching rooms (204, 301) displayed","Pass",""
+"7","Home & Room Catalog","Search room with uppercase/lowercase mix","Group 5 - Dev 2","Case-insensitive search matches rooms properly","1. Enter ""dElUxE"" in Cari Kamar
+2. Submit filter","search=dElUxE","Group 5 - QA 1","Deluxe AC rooms returned","Pass",""
+"8","Home & Room Catalog","Search room with non-existent keyword","Group 5 - QA 1","Empty state message shown cleanly without error","1. Enter ""xyz999"" in Cari Kamar
+2. Click Cari","search=xyz999","Group 5 - QA 2","Empty state ""Tidak ada kamar yang sesuai"" shown","Pass",""
+"9","Home & Room Catalog","Filter rooms by room type ""Standard""","Group 5 - QA 2","Only rooms with type Standard are listed","1. Open /
+2. Select ""Standard"" in Tipe Kamar dropdown
+3. Click Cari","room_type=Standard","Group 5 - Dev 1","Only Standard rooms displayed","Pass",""
+"10","Home & Room Catalog","Filter rooms by room type ""Deluxe AC""","Group 5 - Dev 1","Only rooms with type Deluxe AC are listed","1. Open /
+2. Select ""Deluxe AC"" in Tipe Kamar dropdown
+3. Click Cari","room_type=Deluxe AC","Group 5 - Dev 2","Only Deluxe AC rooms displayed","Pass",""
+"11","Home & Room Catalog","Filter rooms by room type ""VIP Suite""","Group 5 - Dev 2","Only rooms with type VIP Suite are listed","1. Open /
+2. Select ""VIP Suite"" in Tipe Kamar dropdown
+3. Click Cari","room_type=VIP Suite","Group 5 - QA 1","Only VIP Suite rooms displayed","Pass",""
+"12","Home & Room Catalog","Filter rooms by room type ""VIP Balkon""","Group 5 - QA 1","Only rooms with type VIP Balkon are listed","1. Open /
+2. Select ""VIP Balkon"" in Tipe Kamar dropdown
+3. Click Cari","room_type=VIP Balkon","Group 5 - QA 2","Only VIP Balkon rooms displayed","Pass",""
+"13","Home & Room Catalog","Filter rooms by status ""tersedia""","Group 5 - QA 2","Only rooms with status tersedia are displayed","1. Open /
+2. Select ""tersedia"" in Status dropdown
+3. Click Cari","status=tersedia","Group 5 - Dev 1","Rooms with status tersedia displayed","Pass",""
+"14","Home & Room Catalog","Filter rooms by status ""terisi""","Group 5 - Dev 1","Only rooms with status terisi are displayed","1. Open /
+2. Select ""terisi"" in Status dropdown
+3. Click Cari","status=terisi","Group 5 - Dev 2","Rooms with status terisi displayed","Pass",""
+"15","Home & Room Catalog","Filter rooms by status ""maintenance""","Group 5 - Dev 2","Only rooms with status maintenance are displayed","1. Open /
+2. Select ""maintenance"" in Status dropdown
+3. Click Cari","status=maintenance","Group 5 - QA 1","Rooms with status maintenance displayed","Pass",""
+"16","Home & Room Catalog","Filter rooms by facility ""AC""","Group 5 - QA 1","Only rooms having AC facility are shown","1. Open /
+2. Select ""AC"" in Fasilitas Kamar
+3. Click Cari","facility=AC","Group 5 - QA 2","Rooms with AC displayed","Pass",""
+"17","Home & Room Catalog","Filter rooms by facility ""Kamar Mandi Dalam""","Group 5 - QA 2","Only rooms having Kamar Mandi Dalam facility are shown","1. Open /
+2. Select ""Kamar Mandi Dalam"" in Fasilitas Kamar
+3. Click Cari","facility=Kamar Mandi Dalam","Group 5 - Dev 1","Rooms with Kamar Mandi Dalam displayed","Pass",""
+"18","Home & Room Catalog","Filter rooms by facility ""Kasur Springbed""","Group 5 - Dev 1","Only rooms having Kasur Springbed facility are shown","1. Open /
+2. Select ""Kasur Springbed"" in Fasilitas Kamar
+3. Click Cari","facility=Kasur Springbed","Group 5 - Dev 2","Rooms with Kasur Springbed displayed","Pass",""
+"19","Home & Room Catalog","Filter rooms by facility ""Lemari Pakaian""","Group 5 - Dev 2","Only rooms having Lemari Pakaian facility are shown","1. Open /
+2. Select ""Lemari Pakaian"" in Fasilitas Kamar
+3. Click Cari","facility=Lemari Pakaian","Group 5 - QA 1","Rooms with Lemari Pakaian displayed","Pass",""
+"20","Home & Room Catalog","Filter rooms by facility ""Meja & Kursi Kerja""","Group 5 - QA 1","Only rooms having Meja & Kursi Kerja facility are shown","1. Open /
+2. Select ""Meja & Kursi Kerja"" in Fasilitas Kamar
+3. Click Cari","facility=Meja & Kursi Kerja","Group 5 - QA 2","Rooms with Meja & Kursi Kerja displayed","Pass",""
+"21","Home & Room Catalog","Filter rooms by facility ""Water Heater""","Group 5 - QA 2","Only rooms having Water Heater facility are shown","1. Open /
+2. Select ""Water Heater"" in Fasilitas Kamar
+3. Click Cari","facility=Water Heater","Group 5 - Dev 1","Rooms with Water Heater displayed","Pass",""
+"22","Home & Room Catalog","Combine room type and status filters","Group 5 - Dev 1","Results satisfy both room type and status conditions","1. Select room_type=Deluxe AC and status=tersedia
+2. Click Cari","room_type=Deluxe AC&status=tersedia","Group 5 - Dev 2","Only available Deluxe AC rooms shown","Pass",""
+"23","Home & Room Catalog","Reset all search filters","Group 5 - Dev 2","Filter inputs cleared and full room list restored","1. Apply filters
+2. Click Reset link","GET /","Group 5 - QA 1","All filters cleared and page 1 shown","Pass",""
+"24","Home & Room Catalog","Paginate room catalog when > 9 rooms exist","Group 5 - QA 1","Pagination links appear and page 2 displays remaining room","1. Open /
+2. Scroll to bottom
+3. Click page 2","page=2","Group 5 - QA 2","Room 10 on page 2 displayed cleanly","Pass",""
+"25","Home & Room Catalog","Verify SQL injection attempt in search bar is neutralized","Group 5 - QA 2","No SQL error; parameterized query returns empty state safely","1. Enter ""' OR 1=1 --"" in Cari Kamar
+2. Click Cari","search=' OR 1=1 --","Group 5 - Dev 1","Handled safely with empty results","Pass",""
+"26","Home & Room Catalog","Verify XSS payload in search bar is escaped","Group 5 - Dev 1","Script does not execute in browser","1. Enter ""<script>alert(1)</script>""
+2. Submit search","search=<script>alert(1)</script>","Group 5 - Dev 2","Output escaped cleanly by Blade","Pass",""
+"27","Room Detail","Open detail page for Room 101","Group 5 - Dev 2","Detail page displays Room 101 specs, price, and facilities","1. Open /
+2. Click Detail Kamar on Room 101","Room=101","Group 5 - QA 1","Room 101 detail page loaded","Pass",""
+"28","Room Detail","Open detail page for Room 103","Group 5 - QA 1","Detail page displays Room 103 specs, price, and facilities","1. Open /
+2. Click Detail Kamar on Room 103","Room=103","Group 5 - QA 2","Room 103 detail page loaded","Pass",""
+"29","Room Detail","Open detail page for Room 203","Group 5 - QA 2","Detail page displays Room 203 specs, price, and facilities","1. Open /
+2. Click Detail Kamar on Room 203","Room=203","Group 5 - Dev 1","Room 203 detail page loaded","Pass",""
+"30","Room Detail","Open detail page for Room 302","Group 5 - Dev 1","Detail page displays Room 302 specs, price, and facilities","1. Open /
+2. Click Detail Kamar on Room 302","Room=302","Group 5 - Dev 2","Room 302 detail page loaded","Pass",""
+"31","Room Detail","Guest views available room CTA","Group 5 - Dev 2","Button displays ""Masuk untuk Daftar Kamar"" linking to /login","1. Ensure logged out
+2. Open /kamar/1","Auth: Guest, Room: tersedia","Group 5 - QA 1","Login CTA shown cleanly","Pass",""
+"32","Room Detail","Tenant views available room CTA","Group 5 - QA 1","Button displays ""Ajukan Pendaftaran Kamar"" linking to booking form","1. Login as tenant
+2. Open /kamar/1","Role: penyewa, Room: tersedia","Group 5 - QA 2","Booking CTA shown and links to /penyewa/booking/1","Pass",""
+"33","Room Detail","Admin views room detail CTA","Group 5 - QA 2","Button displays ""Edit Kamar"" linking to admin room edit","1. Login as admin
+2. Open /kamar/1","Role: admin","Group 5 - Dev 1","Edit Kamar button shown","Pass",""
+"34","Room Detail","View occupied (terisi) room detail","Group 5 - Dev 1","Action button disabled with ""Kamar Tidak Tersedia""","1. Login as tenant
+2. Open detail of Room 103 (terisi)","Room: 103 (terisi)","Group 5 - Dev 2","Disabled button displayed; booking blocked","Pass",""
+"35","Room Detail","View maintenance room detail","Group 5 - Dev 2","Action button disabled with ""Kamar Tidak Tersedia""","1. Open detail of Room 302 (maintenance)","Room: 302 (maintenance)","Group 5 - QA 1","Disabled button displayed","Pass",""
+"36","Room Detail","Breadcrumb navigation back to DestiKost home","Group 5 - QA 1","Clicking DestiKost breadcrumb navigates to /","1. Open /kamar/1
+2. Click DestiKost breadcrumb","GET /","Group 5 - QA 2","Navigated back to landing page","Pass",""
+"37","Room Detail","Non-existent room ID returns 404","Group 5 - QA 2","HTTP 404 Not Found page displayed","1. Navigate to /kamar/99999","room_id=99999","Group 5 - Dev 1","HTTP 404 returned","Pass",""
+"38","Room Detail","Display both room-specific and shared DestiKost facilities","Group 5 - Dev 1","Both sections render distinct facility tags","1. Open /kamar/1
+2. Inspect Fasilitas Kamar and Fasilitas Umum","Room 1","Group 5 - Dev 2","Both facility sections rendered","Pass",""
+"39","Room Detail","Room without uploaded photo renders clean placeholder","Group 5 - Dev 2","Stylized room number & type card displayed instead of broken image","1. Open /kamar/1 (no photo)","photo=null","Group 5 - QA 1","Clean gradient card displayed","Pass",""
+"40","Room Detail","Room with uploaded photo loads via public storage symlink","Group 5 - QA 1","Image loads with HTTP 200 from /storage/rooms/...","1. Upload photo to Room 1
+2. Open /kamar/1","photo=rooms/sample.jpg","Group 5 - QA 2","Room image displayed properly","Pass",""
+"41","Room Detail","Check monthly price formatting in Rupiah","Group 5 - QA 2","Price displays formatted as Rp X.XXX.XXX / bulan","1. Open /kamar/1
+2. Check price text","price=1100000","Group 5 - Dev 1","Displays Rp 1.100.000 / bulan","Pass",""
+"42","Sign Up","Render registration page","Group 5 - Dev 1","Registration form renders with Name, Email, Phone, Password, Confirm Password","1. Navigate to /register","GET /register","Group 5 - Dev 2","HTTP 200; registration form rendered","Pass",""
+"43","Sign Up","Successful tenant registration with all valid fields","Group 5 - Dev 2","User created with role=penyewa, is_verified=1, redirected to /penyewa/sewa-saya","1. Fill all fields validly
+2. Click Daftar","email=newuser@test.com, phone=08123456789","Group 5 - QA 1","Account created & logged in","Pass",""
+"44","Sign Up","Successful registration without optional phone number","Group 5 - QA 1","User created with phone=null","1. Leave phone blank
+2. Fill required fields
+3. Submit","phone=""""","Group 5 - QA 2","Account created successfully","Pass",""
+"45","Sign Up","Reject registration with empty name","Group 5 - QA 2","Validation error shown for name required","1. Leave name blank
+2. Submit /register","name=""""","Group 5 - Dev 1","Validation error returned","Pass",""
+"46","Sign Up","Reject registration with empty email","Group 5 - Dev 1","Validation error shown for email required","1. Leave email blank
+2. Submit /register","email=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"47","Sign Up","Reject registration with invalid email format","Group 5 - Dev 2","Validation error shown for invalid email","1. Enter ""not-an-email""
+2. Submit","email=not-an-email","Group 5 - QA 1","Validation error returned","Pass",""
+"48","Sign Up","Reject registration with duplicate existing email","Group 5 - QA 1","Validation error shown: email already taken","1. Enter penyewa1@destikost.test
+2. Submit","email=penyewa1@destikost.test","Group 5 - QA 2","Validation error returned","Pass",""
+"49","Sign Up","Uppercase email normalized to lowercase on registration","Group 5 - QA 2","Email stored in lowercase","1. Enter NEWUSER@TEST.COM
+2. Submit","email=NEWUSER@TEST.COM","Group 5 - Dev 1","Stored as newuser@test.com","Pass",""
+"50","Sign Up","Reject password shorter than 8 characters","Group 5 - Dev 1","Validation error shown for minimum password length","1. Enter ""12345"" as password
+2. Submit","password=12345","Group 5 - Dev 2","Validation error returned","Pass",""
+"51","Sign Up","Reject mismatched password confirmation","Group 5 - Dev 2","Validation error shown for password confirmation","1. Enter password=password123 and confirmation=password999
+2. Submit","mismatch passwords","Group 5 - QA 1","Validation error returned","Pass",""
+"52","Sign Up","Reject phone number exceeding 30 characters","Group 5 - QA 1","Validation error shown for phone max:30","1. Enter 35 digits in phone
+2. Submit","phone=35 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"53","Sign Up","Reject name exceeding 255 characters","Group 5 - QA 2","Validation error shown for name max:255","1. Enter 260 chars in name
+2. Submit","name=260 chars","Group 5 - Dev 1","Validation error returned","Pass",""
+"54","Sign Up","Ensure submitted role parameter cannot escalate to admin","Group 5 - Dev 1","Forced role=penyewa even if hidden role=admin injected","1. POST /register with extra field role=admin","role=admin (tampered)","Group 5 - Dev 2","Created user remains role=penyewa","Pass",""
+"55","Sign Up","CSRF token missing on registration POST rejected","Group 5 - Dev 2","HTTP 419 Page Expired returned","1. POST /register without _token","no CSRF token","Group 5 - QA 1","HTTP 419 returned","Pass",""
+"56","Sign Up","Navigate from register page to login page","Group 5 - QA 1","Link ""Sudah punya akun?"" navigates to /login","1. Open /register
+2. Click Sudah punya akun?","GET /login","Group 5 - QA 2","Login page opened","Pass",""
+"57","Sign Up","Authenticated user redirected away from /register","Group 5 - QA 2","Authenticated user redirected to /dashboard","1. Login as penyewa1
+2. Visit /register","Auth: penyewa1","Group 5 - Dev 1","Redirected to dashboard","Pass",""
+"58","Sign Up","Reject SQL injection string in registration name field","Group 5 - Dev 1","Saved literally as escaped string or rejected cleanly without DB error","1. Enter ""Test'; DROP TABLE users;--"" as name
+2. Submit","SQL string in name","Group 5 - Dev 2","Database intact; safely stored","Pass",""
+"59","Sign Up","Reject whitespace-only name","Group 5 - Dev 2","TrimStrings converts to null and triggers required validation","1. Enter ""    "" as name
+2. Submit","name=""    ""","Group 5 - QA 1","Validation error returned","Pass",""
+"60","Sign Up","Password stored as Bcrypt hash in users table","Group 5 - QA 1","Database password column is hashed, not plaintext","1. Register user
+2. Inspect users.password in DB","password=secret123","Group 5 - QA 2","Hashed value stored","Pass",""
+"61","Sign Up","Registered event dispatched on signup","Group 5 - QA 2","Registered event fires cleanly","1. Submit valid /register","email=event@test.com","Group 5 - Dev 1","Event dispatched","Pass",""
+"62","Sign Up","Verify mobile viewport rendering of registration form","Group 5 - Dev 1","Inputs stack cleanly without horizontal overflow","1. Open /register at 375px width","Viewport 375x812","Group 5 - Dev 2","Responsive form displayed","Pass",""
+"63","Sign Up","Verify remember token & session creation after signup","Group 5 - Dev 2","User remains authenticated on subsequent page load","1. Register
+2. Visit /penyewa/sewa-saya","Session active","Group 5 - QA 1","Sewa Saya loaded","Pass",""
+"64","Login & Auth","Render login screen","Group 5 - QA 1","Login form rendered with email, password, remember me","1. Navigate to /login","GET /login","Group 5 - QA 2","HTTP 200; login form shown","Pass",""
+"65","Login & Auth","Admin login redirects to /admin/dashboard","Group 5 - QA 2","Authenticated as admin and redirected to /admin/dashboard","1. Enter admin@destikost.test / password
+2. Click Masuk","admin@destikost.test","Group 5 - Dev 1","Redirected to /admin/dashboard","Pass",""
+"66","Login & Auth","Tenant login redirects to /penyewa/sewa-saya","Group 5 - Dev 1","Authenticated as penyewa and redirected to /penyewa/sewa-saya","1. Enter penyewa1@destikost.test / password
+2. Click Masuk","penyewa1@destikost.test","Group 5 - Dev 2","Redirected to /penyewa/sewa-saya","Pass",""
+"67","Login & Auth","Login with Remember Me checked sets remember cookie","Group 5 - Dev 2","Remember cookie generated and persisted","1. Check ""Ingat saya""
+2. Login validly","remember=on","Group 5 - QA 1","Remember cookie set","Pass",""
+"68","Login & Auth","Reject login with wrong password","Group 5 - QA 1","Guest remains unauthenticated; auth.failed message shown","1. Enter penyewa1@destikost.test and wrong-password
+2. Submit","password=wrong-password","Group 5 - QA 2","Error message displayed; guest remains logged out","Pass",""
+"69","Login & Auth","Reject login with unregistered email","Group 5 - QA 2","Validation error shown; remains guest","1. Enter unknown@destikost.test
+2. Submit","email=unknown@destikost.test","Group 5 - Dev 1","Error displayed","Pass",""
+"70","Login & Auth","Reject login with empty email and password","Group 5 - Dev 1","Required validation errors shown for both fields","1. Submit empty login form","email="""", password=""""","Group 5 - Dev 2","Validation errors shown","Pass",""
+"71","Login & Auth","Reject login with malformed email","Group 5 - Dev 2","Email format validation error shown","1. Enter ""invalidemail"" and password
+2. Submit","email=invalidemail","Group 5 - QA 1","Validation error shown","Pass",""
+"72","Login & Auth","Rate limiting triggers after 5 consecutive failed logins","Group 5 - QA 1","6th failed attempt blocked with throttle cooldown message","1. Fail login 5 times
+2. Attempt 6th login","6 failed attempts","Group 5 - QA 2","Throttle error message displayed","Pass",""
+"73","Login & Auth","Rate limiter resets after successful login","Group 5 - QA 2","Throttle counter cleared upon valid login","1. Fail login twice
+2. Login with valid password","2 fails then success","Group 5 - Dev 1","Login succeeds and counter cleared","Pass",""
+"74","Login & Auth","Logout invalidates session and redirects to /","Group 5 - Dev 1","User logged out, CSRF regenerated, redirected to home","1. Login
+2. Click Keluar (POST /logout)","POST /logout","Group 5 - Dev 2","Logged out and redirected to /","Pass",""
+"75","Login & Auth","Intended URL redirect after login","Group 5 - Dev 2","Visiting /penyewa/booking/1 as guest redirects to /login then back after login","1. Visit /penyewa/booking/1 as guest
+2. Login as penyewa1","intended=/penyewa/booking/1","Group 5 - QA 1","Redirected to /penyewa/booking/1","Pass",""
+"76","Login & Auth","Dashboard route redirects admin to /admin/dashboard","Group 5 - QA 1","GET /dashboard redirects admin properly","1. Login as admin
+2. Visit /dashboard","GET /dashboard","Group 5 - QA 2","Redirected to /admin/dashboard","Pass",""
+"77","Login & Auth","Dashboard route redirects tenant to /penyewa/sewa-saya","Group 5 - QA 2","GET /dashboard redirects tenant properly","1. Login as penyewa
+2. Visit /dashboard","GET /dashboard","Group 5 - Dev 1","Redirected to /penyewa/sewa-saya","Pass",""
+"78","Profile & Password","Render profile edit page","Group 5 - Dev 1","Profile page shows user info, password update, and delete sections","1. Login
+2. Open /profile","GET /profile","Group 5 - Dev 2","HTTP 200; profile page shown","Pass",""
+"79","Profile & Password","Update profile name and email","Group 5 - Dev 2","Profile updated cleanly","1. Open /profile
+2. Update name
+3. Save","name=Updated Name","Group 5 - QA 1","Profile updated in DB","Pass",""
+"80","Profile & Password","Email verification preserved if email unchanged","Group 5 - QA 1","email_verified_at stays non-null","1. Update only name on /profile","same email","Group 5 - QA 2","email_verified_at unchanged","Pass",""
+"81","Profile & Password","Update password with correct current password","Group 5 - QA 2","Password updated and login works with new password","1. Enter current password & new password
+2. Save","current=password, new=newpass123","Group 5 - Dev 1","Password updated","Pass",""
+"82","Profile & Password","Reject password update with wrong current password","Group 5 - Dev 1","Validation error returned on current_password","1. Enter wrong current password
+2. Save","current=wrong","Group 5 - Dev 2","Update rejected","Pass",""
+"83","Profile & Password","Delete own account with valid password","Group 5 - Dev 2","User deleted and logged out","1. Click Delete Account
+2. Confirm with password","password=password","Group 5 - QA 1","User deleted from DB","Pass",""
+"84","Profile & Password","Reject account deletion with invalid password","Group 5 - QA 1","User not deleted; error returned","1. Click Delete Account
+2. Enter wrong password","password=wrong","Group 5 - QA 2","Deletion blocked","Pass",""
+"85","Password Reset","Render forgot password page","Group 5 - QA 2","Forgot password form displayed","1. Navigate to /forgot-password","GET /forgot-password","Group 5 - Dev 1","HTTP 200 rendered","Pass",""
+"86","Password Reset","Request password reset link for valid email","Group 5 - Dev 1","Reset token created and notification dispatched","1. Submit registered email on /forgot-password","email=penyewa1@destikost.test","Group 5 - Dev 2","Reset link sent","Pass",""
+"87","Password Reset","Render reset password form with token","Group 5 - Dev 2","Reset password form loads cleanly","1. Open /reset-password/{token}","valid token","Group 5 - QA 1","HTTP 200 rendered","Pass",""
+"88","Password Reset","Reset password using valid token","Group 5 - QA 1","Password updated in DB","1. Submit token, email, new password","valid token + newpass123","Group 5 - QA 2","Password reset successful","Pass",""
+"89","Authorization","Block tenant (penyewa) from accessing /admin/dashboard","Group 5 - QA 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/dashboard","Role: penyewa, Path: /admin/dashboard","Group 5 - Dev 1","HTTP 403 Forbidden returned","Pass",""
+"90","Authorization","Block tenant (penyewa) from accessing /admin/profil-kos","Group 5 - Dev 1","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/profil-kos","Role: penyewa, Path: /admin/profil-kos","Group 5 - Dev 2","HTTP 403 Forbidden returned","Pass",""
+"91","Authorization","Block tenant (penyewa) from accessing /admin/rooms","Group 5 - Dev 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/rooms","Role: penyewa, Path: /admin/rooms","Group 5 - QA 1","HTTP 403 Forbidden returned","Pass",""
+"92","Authorization","Block tenant (penyewa) from accessing /admin/rooms/create","Group 5 - QA 1","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/rooms/create","Role: penyewa, Path: /admin/rooms/create","Group 5 - QA 2","HTTP 403 Forbidden returned","Pass",""
+"93","Authorization","Block tenant (penyewa) from accessing /admin/facilities","Group 5 - QA 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/facilities","Role: penyewa, Path: /admin/facilities","Group 5 - Dev 1","HTTP 403 Forbidden returned","Pass",""
+"94","Authorization","Block tenant (penyewa) from accessing /admin/bookings","Group 5 - Dev 1","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/bookings","Role: penyewa, Path: /admin/bookings","Group 5 - Dev 2","HTTP 403 Forbidden returned","Pass",""
+"95","Authorization","Block tenant (penyewa) from accessing /admin/payments","Group 5 - Dev 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/payments","Role: penyewa, Path: /admin/payments","Group 5 - QA 1","HTTP 403 Forbidden returned","Pass",""
+"96","Authorization","Block tenant (penyewa) from accessing /admin/rentals","Group 5 - QA 1","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/rentals","Role: penyewa, Path: /admin/rentals","Group 5 - QA 2","HTTP 403 Forbidden returned","Pass",""
+"97","Authorization","Block tenant (penyewa) from accessing /admin/complaints","Group 5 - QA 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/complaints","Role: penyewa, Path: /admin/complaints","Group 5 - Dev 1","HTTP 403 Forbidden returned","Pass",""
+"98","Authorization","Block tenant (penyewa) from accessing /admin/users","Group 5 - Dev 1","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/users","Role: penyewa, Path: /admin/users","Group 5 - Dev 2","HTTP 403 Forbidden returned","Pass",""
+"99","Authorization","Block tenant (penyewa) from accessing /admin/reports","Group 5 - Dev 2","HTTP 403 Forbidden returned","1. Login as penyewa1
+2. Request GET /admin/reports","Role: penyewa, Path: /admin/reports","Group 5 - QA 1","HTTP 403 Forbidden returned","Pass",""
+"100","Authorization","Block admin from tenant-only route /penyewa/sewa-saya","Group 5 - QA 1","HTTP 403 Forbidden returned","1. Login as admin
+2. Request GET /penyewa/sewa-saya","Role: admin, Path: /penyewa/sewa-saya","Group 5 - QA 2","HTTP 403 Forbidden returned","Pass",""
+"101","Authorization","Block admin from tenant-only route /penyewa/booking/1","Group 5 - QA 2","HTTP 403 Forbidden returned","1. Login as admin
+2. Request GET /penyewa/booking/1","Role: admin, Path: /penyewa/booking/1","Group 5 - Dev 1","HTTP 403 Forbidden returned","Pass",""
+"102","Authorization","Block guest from accessing /admin/dashboard","Group 5 - Dev 1","Redirected to /login","1. Ensure logged out
+2. Visit /admin/dashboard","Guest","Group 5 - Dev 2","Redirected to /login","Pass",""
+"103","Authorization","Block guest from accessing /penyewa/sewa-saya","Group 5 - Dev 2","Redirected to /login","1. Ensure logged out
+2. Visit /penyewa/sewa-saya","Guest","Group 5 - QA 1","Redirected to /login","Pass",""
+"104","Authorization","Prevent tenant B from viewing tenant A invoice (IDOR check)","Group 5 - QA 1","HTTP 403 Forbidden returned","1. Login as penyewa2
+2. Request /penyewa/invoice/{payment_of_penyewa1}","User: penyewa2, Payment: penyewa1","Group 5 - QA 2","HTTP 403 Forbidden returned","Pass",""
+"105","Authorization","Prevent tenant B from uploading payment proof for tenant A invoice","Group 5 - QA 2","HTTP 403 Forbidden returned","1. Login as penyewa2
+2. POST /penyewa/pembayaran/{payment_of_penyewa1}","User: penyewa2","Group 5 - Dev 1","HTTP 403 Forbidden returned","Pass",""
+"106","Authorization","Prevent tenant B from cancelling tenant A booking","Group 5 - Dev 1","HTTP 403 Forbidden returned","1. Login as penyewa2
+2. PATCH /penyewa/booking/{app_of_penyewa1}/cancel","User: penyewa2","Group 5 - Dev 2","HTTP 403 Forbidden returned","Pass",""
+"107","Authorization","Prevent tenant B from submitting complaint on tenant A rental","Group 5 - Dev 2","HTTP 403 Forbidden returned","1. Login as penyewa2
+2. POST /penyewa/rentals/{rental_of_penyewa1}/complaint","User: penyewa2","Group 5 - QA 1","HTTP 403 Forbidden returned","Pass",""
+"108","Authorization","Prevent tenant B from submitting review on tenant A rental","Group 5 - QA 1","HTTP 403 Forbidden returned","1. Login as penyewa2
+2. POST /penyewa/rentals/{rental_of_penyewa1}/review","User: penyewa2","Group 5 - QA 2","HTTP 403 Forbidden returned","Pass",""
+"109","Room Registration","Render booking form for available room","Group 5 - QA 2","Booking form displays room info, monthly rate, start date, duration, and total estimator","1. Login as penyewa
+2. Visit /penyewa/booking/1","Room: 101 (tersedia)","Group 5 - Dev 1","Form rendered with HTTP 200","Pass",""
+"110","Room Registration","Live total price calculation via Alpine.js when changing duration","Group 5 - Dev 1","Total displays duration * room.price automatically","1. Open booking form
+2. Change duration_months from 1 to 6","price=1100000, months=6","Group 5 - Dev 2","Displays Rp 6.600.000","Pass",""
+"111","Room Registration","Submit valid room booking for 1 month(s)","Group 5 - Dev 2","Application created with status=pending and total_price=1 * room.price","1. Select start_date=tomorrow
+2. Enter duration_months=1
+3. Submit","duration=1","Group 5 - QA 1","Application saved with total_price=1x","Pass",""
+"112","Room Registration","Submit valid room booking for 3 month(s)","Group 5 - QA 1","Application created with status=pending and total_price=3 * room.price","1. Select start_date=tomorrow
+2. Enter duration_months=3
+3. Submit","duration=3","Group 5 - QA 2","Application saved with total_price=3x","Pass",""
+"113","Room Registration","Submit valid room booking for 6 month(s)","Group 5 - QA 2","Application created with status=pending and total_price=6 * room.price","1. Select start_date=tomorrow
+2. Enter duration_months=6
+3. Submit","duration=6","Group 5 - Dev 1","Application saved with total_price=6x","Pass",""
+"114","Room Registration","Submit valid room booking for 12 month(s)","Group 5 - Dev 1","Application created with status=pending and total_price=12 * room.price","1. Select start_date=tomorrow
+2. Enter duration_months=12
+3. Submit","duration=12","Group 5 - Dev 2","Application saved with total_price=12x","Pass",""
+"115","Room Registration","Submit valid room booking for 24 month(s)","Group 5 - Dev 2","Application created with status=pending and total_price=24 * room.price","1. Select start_date=tomorrow
+2. Enter duration_months=24
+3. Submit","duration=24","Group 5 - QA 1","Application saved with total_price=24x","Pass",""
+"116","Room Registration","Submit booking with start_date equal to today","Group 5 - QA 1","Accepted (after_or_equal:today) and saved","1. Set start_date=today
+2. Submit","start_date=today","Group 5 - QA 2","Booking created successfully","Pass",""
+"117","Room Registration","Reject booking with start_date in the past","Group 5 - QA 2","Validation error returned for start_date","1. Set start_date=yesterday
+2. Submit","start_date=yesterday","Group 5 - Dev 1","Validation error returned","Pass",""
+"118","Room Registration","Reject booking with empty start_date","Group 5 - Dev 1","Validation error returned for required start_date","1. Clear start_date
+2. Submit","start_date=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"119","Room Registration","Reject booking with invalid date format","Group 5 - Dev 2","Validation error returned for date rule","1. Submit start_date=""not-a-date""","start_date=not-a-date","Group 5 - QA 1","Validation error returned","Pass",""
+"120","Room Registration","Reject booking with duration_months = 0","Group 5 - QA 1","Validation error returned (min:1)","1. Enter duration_months=0
+2. Submit","duration_months=0","Group 5 - QA 2","Validation error returned","Pass",""
+"121","Room Registration","Reject booking with negative duration_months","Group 5 - QA 2","Validation error returned (min:1)","1. Enter duration_months=-3
+2. Submit","duration_months=-3","Group 5 - Dev 1","Validation error returned","Pass",""
+"122","Room Registration","Reject booking with duration_months > 24","Group 5 - Dev 1","Validation error returned (max:24)","1. Enter duration_months=25
+2. Submit","duration_months=25","Group 5 - Dev 2","Validation error returned","Pass",""
+"123","Room Registration","Reject booking with non-integer duration_months","Group 5 - Dev 2","Validation error returned (integer)","1. Enter duration_months=2.5
+2. Submit","duration_months=2.5","Group 5 - QA 1","Validation error returned","Pass",""
+"124","Room Registration","Reject booking notes exceeding 500 characters","Group 5 - QA 1","Validation error returned (max:500)","1. Enter 520 chars in notes
+2. Submit","notes=520 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"125","Room Registration","Submit booking without optional notes","Group 5 - QA 2","Booking created with notes=null","1. Leave notes blank
+2. Submit","notes=null","Group 5 - Dev 1","Booking created cleanly","Pass",""
+"126","Room Registration","Reject booking for non-existent room_id","Group 5 - Dev 1","Validation error returned (exists:rooms,id)","1. POST /penyewa/booking with room_id=99999","room_id=99999","Group 5 - Dev 2","Validation error returned","Pass",""
+"127","Room Registration","Block booking form access for terisi room","Group 5 - Dev 2","HTTP 404 returned for unavailable room","1. Navigate to /penyewa/booking/{terisi_room_id}","status=terisi","Group 5 - QA 1","HTTP 404 returned","Pass",""
+"128","Room Registration","Block booking POST submission for terisi room","Group 5 - QA 1","Validation error: room unavailable","1. POST /penyewa/booking with terisi room_id","status=terisi","Group 5 - QA 2","ValidationException thrown","Pass",""
+"129","Room Registration","Block booking POST submission for maintenance room","Group 5 - QA 2","Validation error: room unavailable","1. POST /penyewa/booking with maintenance room_id","status=maintenance","Group 5 - Dev 1","ValidationException thrown","Pass",""
+"130","Room Registration","Prevent duplicate active/pending booking by same tenant on same room","Group 5 - Dev 1","Validation error: already has active application for this room","1. Submit booking for Room 1
+2. Submit second booking for Room 1 immediately","duplicate room_id","Group 5 - Dev 2","Second submission blocked","Pass",""
+"131","Room Registration","Allow tenant to book different room while another is pending","Group 5 - Dev 2","Second booking for different room succeeds","1. Have pending booking on Room 1
+2. Book Room 2","room_id=2","Group 5 - QA 1","Booking on Room 2 created","Pass",""
+"132","Room Registration","Allow tenant to re-book same room after previous booking was cancelled","Group 5 - QA 1","New booking succeeds cleanly","1. Cancel pending booking on Room 1
+2. Re-submit booking on Room 1","after cancel","Group 5 - QA 2","New booking created","Pass",""
+"133","Room Registration","Tenant cancels own pending booking","Group 5 - QA 2","Status changes from pending to cancelled","1. Open Sewa Saya
+2. Click Batalkan on pending booking","PATCH /penyewa/booking/{id}/cancel","Group 5 - Dev 1","Status updated to cancelled","Pass",""
+"134","Room Registration","Block tenant from cancelling booking with active rental","Group 5 - Dev 1","Validation error returned; contract stays active","1. Attempt PATCH cancel on booking with active rental","rental=active","Group 5 - Dev 2","Cancellation blocked","Pass",""
+"135","Room Registration","Block tenant from cancelling already rejected booking","Group 5 - Dev 2","Validation error returned; status stays rejected","1. Attempt PATCH cancel on rejected booking","status=rejected","Group 5 - QA 1","Cancellation blocked","Pass",""
+"136","Room Registration","Verify booking total_price computed server-side (ignores client tampering)","Group 5 - QA 1","total_price strictly equals room.price * duration_months","1. Submit POST with tampered total_price=100","tampered total_price","Group 5 - QA 2","Server calculates true room.price * duration","Pass",""
+"137","Room Registration","Verify DB lockForUpdate prevents race-condition double booking when room becomes occupied","Group 5 - QA 2","Concurrent second booking sees updated terisi status and fails","1. Run transactional booking while room transitions to terisi","concurrent transaction","Group 5 - Dev 1","Second booking rejected cleanly","Pass",""
+"138","Room Registration","Verify application_date recorded accurately at submission time","Group 5 - Dev 1","application_date matches current timestamp","1. Submit booking
+2. Inspect room_applications.application_date","now()","Group 5 - Dev 2","Timestamp matches","Pass",""
+"139","Tenant Sewa Saya","Render Sewa Saya page for tenant","Group 5 - Dev 2","Displays bookings, invoices, active/completed contracts","1. Login as penyewa1
+2. Open /penyewa/sewa-saya","GET /penyewa/sewa-saya","Group 5 - QA 1","HTTP 200; all sections shown","Pass",""
+"140","Tenant Sewa Saya","Show empty states cleanly for brand-new tenant","Group 5 - QA 1","Displays clean empty messages for bookings and contracts","1. Register new tenant
+2. Open /penyewa/sewa-saya","New user","Group 5 - QA 2","Empty state cards rendered","Pass",""
+"141","Tenant Sewa Saya","Display rejection reason when booking was rejected by Admin","Group 5 - QA 2","Rejection reason text shown clearly on booking card","1. Login as tenant with rejected booking
+2. Open Sewa Saya","status=rejected","Group 5 - Dev 1","Rejection reason displayed","Pass",""
+"142","Invoice","Open printable invoice page","Group 5 - Dev 1","Invoice displays INV-YYYYMMDD-XXXX, status, tenant info, room, and total","1. Click Lihat Invoice on approved booking","GET /penyewa/invoice/{id}","Group 5 - Dev 2","Invoice rendered cleanly","Pass",""
+"143","Invoice","Verify invoice number matches INV-YYYYMMDD-XXXX pattern","Group 5 - Dev 2","Regex /^INV-\d{8}-[A-Z0-9]{4}$/ matches","1. Approve booking
+2. Check generated invoice_number","INV-20261204-XXXX","Group 5 - QA 1","Format verified","Pass",""
+"144","Invoice","Verify invoice number uniqueness across consecutive approvals","Group 5 - QA 1","Every generated invoice_number is unique","1. Approve 5 bookings
+2. Inspect invoice numbers","5 bookings","Group 5 - QA 2","All 5 invoice numbers unique","Pass",""
+"145","Invoice","Invoice shows Upload Bukti Pembayaran button when unpaid","Group 5 - QA 2","Button visible on unpaid invoice","1. Open unpaid invoice","status=unpaid","Group 5 - Dev 1","Upload button displayed","Pass",""
+"146","Invoice","Invoice hides Upload Bukti Pembayaran button when verified","Group 5 - Dev 1","Upload button hidden and contract number shown","1. Open verified invoice","status=verified","Group 5 - Dev 2","Contract number shown; upload hidden","Pass",""
+"147","Payment Upload","Render upload payment proof page","Group 5 - Dev 2","Form displays invoice summary, method selector, file input, and notes","1. Click Upload Bukti Bayar","GET /penyewa/pembayaran/{id}","Group 5 - QA 1","Form rendered cleanly","Pass",""
+"148","Payment Upload","Upload valid JPG payment proof using transfer_bank","Group 5 - QA 1","File saved on public disk; payment status becomes pending","1. Select transfer_bank
+2. Upload proof.jpg (500KB)
+3. Submit","method=transfer_bank, file=proof.jpg","Group 5 - QA 2","Stored on public disk; status=pending","Pass","proof.jpg"
+"149","Payment Upload","Upload valid JPG payment proof using qris","Group 5 - QA 2","File saved on public disk; payment status becomes pending","1. Select qris
+2. Upload proof.jpg (500KB)
+3. Submit","method=qris, file=proof.jpg","Group 5 - Dev 1","Stored on public disk; status=pending","Pass","proof.jpg"
+"150","Payment Upload","Upload valid JPG payment proof using e_wallet","Group 5 - Dev 1","File saved on public disk; payment status becomes pending","1. Select e_wallet
+2. Upload proof.jpg (500KB)
+3. Submit","method=e_wallet, file=proof.jpg","Group 5 - Dev 2","Stored on public disk; status=pending","Pass","proof.jpg"
+"151","Payment Upload","Upload valid .JPEG payment proof","Group 5 - Dev 2","File accepted and stored in storage/app/public/payments","1. Upload proof.jpeg (<2MB)
+2. Submit","file=proof.jpeg","Group 5 - QA 1","File uploaded and status=pending","Pass","proof.jpeg"
+"152","Payment Upload","Upload valid .PNG payment proof","Group 5 - QA 1","File accepted and stored in storage/app/public/payments","1. Upload proof.png (<2MB)
+2. Submit","file=proof.png","Group 5 - QA 2","File uploaded and status=pending","Pass","proof.png"
+"153","Payment Upload","Upload valid .PDF payment proof","Group 5 - QA 2","File accepted and stored in storage/app/public/payments","1. Upload proof.pdf (<2MB)
+2. Submit","file=proof.pdf","Group 5 - Dev 1","File uploaded and status=pending","Pass","proof.pdf"
+"154","Payment Upload","Reject payment proof missing file","Group 5 - Dev 1","Validation error: proof is required","1. Leave file empty
+2. Submit","proof=null","Group 5 - Dev 2","Validation error returned","Pass",""
+"155","Payment Upload","Reject unsupported file extension (.exe)","Group 5 - Dev 2","Validation error: mimes jpg,jpeg,png,pdf","1. Upload malware.exe
+2. Submit","file=malware.exe","Group 5 - QA 1","Rejected by validation","Pass",""
+"156","Payment Upload","Reject unsupported file extension (.txt)","Group 5 - QA 1","Validation error: mimes jpg,jpeg,png,pdf","1. Upload receipt.txt
+2. Submit","file=receipt.txt","Group 5 - QA 2","Rejected by validation","Pass",""
+"157","Payment Upload","Reject unsupported file extension (.docx)","Group 5 - QA 2","Validation error: mimes jpg,jpeg,png,pdf","1. Upload receipt.docx
+2. Submit","file=receipt.docx","Group 5 - Dev 1","Rejected by validation","Pass",""
+"158","Payment Upload","Reject oversized payment proof (> 2MB)","Group 5 - Dev 1","Validation error: max:2048 KB","1. Upload 3MB image
+2. Submit","size=3072KB","Group 5 - Dev 2","Rejected by validation","Pass",""
+"159","Payment Upload","Reject invalid payment_method value","Group 5 - Dev 2","Validation error: payment_method must be transfer_bank, qris, or e_wallet","1. Submit tampered payment_method=crypto","method=crypto","Group 5 - QA 1","Validation error returned","Pass",""
+"160","Payment Upload","Reject upload notes exceeding 500 chars","Group 5 - QA 1","Validation error: max:500","1. Enter 520 chars in notes
+2. Submit","notes=520 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"161","Payment Upload","Allow tenant to re-upload proof after Admin rejection","Group 5 - QA 2","New proof replaces path and status returns to pending","1. Have rejected payment
+2. Upload valid new proof","status=rejected -> pending","Group 5 - Dev 1","Re-upload succeeded","Pass","new_proof.png"
+"162","Payment Upload","Block upload on already verified payment","Group 5 - Dev 1","Validation error: payment already verified","1. POST /penyewa/pembayaran/{verified_payment_id}","status=verified","Group 5 - Dev 2","Upload blocked","Pass",""
+"163","Payment Upload","Block upload if parent booking is not approved","Group 5 - Dev 2","Validation error: booking not approved","1. POST upload on unapproved application","app.status=pending","Group 5 - QA 1","Upload blocked","Pass",""
+"164","Payment Upload","Verify uploaded proof accessible via /storage/payments/... URL","Group 5 - QA 1","Public storage symlink serves uploaded file","1. Upload proof
+2. Open Storage::url(proof_path)","public/storage/payments/...","Group 5 - QA 2","File served cleanly","Pass",""
+"165","Payment Upload","Verify payment_date updated on proof upload","Group 5 - QA 2","payment_date set to upload timestamp","1. Upload proof
+2. Check payments.payment_date","now()","Group 5 - Dev 1","payment_date populated","Pass",""
+"166","Payment Upload","Upload proof with optional notes omitted","Group 5 - Dev 1","Existing notes preserved or null without error","1. Leave notes empty
+2. Upload valid file","notes=""""","Group 5 - Dev 2","Upload succeeded","Pass",""
+"167","Payment Upload","Verify invoice page accessible immediately after upload with pending badge","Group 5 - Dev 2","Status shows pending on invoice","1. Upload proof
+2. Open invoice","status=pending","Group 5 - QA 1","Pending status displayed","Pass",""
+"168","Tenant Complaints","Submit valid complaint on active rental","Group 5 - QA 1","Complaint saved with status=open","1. On Sewa Saya active rental, enter title & description
+2. Submit","title=""Keran bocor"", desc=""Kamar mandi""","Group 5 - QA 2","Complaint created (status=open)","Pass",""
+"169","Tenant Complaints","Display tenant complaints & Admin resolution notes on Sewa Saya","Group 5 - QA 2","Complaint list shows status badge and resolution_notes","1. Open Sewa Saya on active rental with complaint","status=in_progress","Group 5 - Dev 1","Complaint & notes displayed","Pass",""
+"170","Tenant Complaints","Reject complaint with empty title","Group 5 - Dev 1","Validation error: title required","1. Leave title blank
+2. Submit","title=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"171","Tenant Complaints","Reject complaint with empty description","Group 5 - Dev 2","Validation error: description required","1. Leave description blank
+2. Submit","description=""""","Group 5 - QA 1","Validation error returned","Pass",""
+"172","Tenant Complaints","Reject complaint title > 150 chars","Group 5 - QA 1","Validation error: max:150","1. Enter 160 chars in title
+2. Submit","title=160 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"173","Tenant Complaints","Reject complaint description > 1500 chars","Group 5 - QA 2","Validation error: max:1500","1. Enter 1550 chars in description
+2. Submit","desc=1550 chars","Group 5 - Dev 1","Validation error returned","Pass",""
+"174","Tenant Complaints","Block complaint submission on completed rental","Group 5 - Dev 1","Error flash: only active rentals can submit complaints","1. POST complaint on completed rental","rental.status=completed","Group 5 - Dev 2","Blocked with error flash","Pass",""
+"175","Tenant Complaints","Block complaint submission on cancelled rental","Group 5 - Dev 2","Error flash returned; complaint not saved","1. POST complaint on cancelled rental","rental.status=cancelled","Group 5 - QA 1","Blocked cleanly","Pass",""
+"176","Tenant Reviews","Submit valid 1-star review on completed rental","Group 5 - QA 1","Review saved with rating=1 and displayed on DestiKost page","1. Have completed rental without review
+2. Select 1 stars & comment
+3. Submit","rating=1","Group 5 - QA 2","Review saved (1 stars)","Pass",""
+"177","Tenant Reviews","Submit valid 2-star review on completed rental","Group 5 - QA 2","Review saved with rating=2 and displayed on DestiKost page","1. Have completed rental without review
+2. Select 2 stars & comment
+3. Submit","rating=2","Group 5 - Dev 1","Review saved (2 stars)","Pass",""
+"178","Tenant Reviews","Submit valid 3-star review on completed rental","Group 5 - Dev 1","Review saved with rating=3 and displayed on DestiKost page","1. Have completed rental without review
+2. Select 3 stars & comment
+3. Submit","rating=3","Group 5 - Dev 2","Review saved (3 stars)","Pass",""
+"179","Tenant Reviews","Submit valid 4-star review on completed rental","Group 5 - Dev 2","Review saved with rating=4 and displayed on DestiKost page","1. Have completed rental without review
+2. Select 4 stars & comment
+3. Submit","rating=4","Group 5 - QA 1","Review saved (4 stars)","Pass",""
+"180","Tenant Reviews","Submit valid 5-star review on completed rental","Group 5 - QA 1","Review saved with rating=5 and displayed on DestiKost page","1. Have completed rental without review
+2. Select 5 stars & comment
+3. Submit","rating=5","Group 5 - QA 2","Review saved (5 stars)","Pass",""
+"181","Tenant Reviews","Submit review without optional comment","Group 5 - QA 2","Review saved with comment=null","1. Select rating 5
+2. Leave comment empty
+3. Submit","rating=5, comment=""""","Group 5 - Dev 1","Review saved","Pass",""
+"182","Tenant Reviews","Block review submission while rental is still active","Group 5 - Dev 1","Error flash: review allowed only after contract completion","1. POST review on active rental","rental.status=active","Group 5 - Dev 2","Review blocked; 0 inserted","Pass",""
+"183","Tenant Reviews","Prevent duplicate review for same completed rental","Group 5 - Dev 2","Error flash: already reviewed this contract","1. Submit review once
+2. Attempt second review POST on same rental","duplicate rental_id","Group 5 - QA 1","Second review blocked","Pass",""
+"184","Tenant Reviews","Reject rating below 1 (rating=0)","Group 5 - QA 1","Validation error: min:1","1. POST rating=0","rating=0","Group 5 - QA 2","Validation error returned","Pass",""
+"185","Tenant Reviews","Reject rating above 5 (rating=6)","Group 5 - QA 2","Validation error: max:5","1. POST rating=6","rating=6","Group 5 - Dev 1","Validation error returned","Pass",""
+"186","Tenant Reviews","Reject review comment > 1000 characters","Group 5 - Dev 1","Validation error: max:1000","1. POST comment with 1050 chars","comment=1050 chars","Group 5 - Dev 2","Validation error returned","Pass",""
+"187","Admin Dashboard","Render Admin dashboard with accurate KPIs","Group 5 - Dev 2","Displays available/total rooms, pending bookings, pending payments, active tenants, complaints, revenue","1. Login as admin
+2. Open /admin/dashboard","GET /admin/dashboard","Group 5 - QA 1","All KPI cards accurate","Pass",""
+"188","Admin Dashboard","Verify monthly revenue excludes unpaid/pending/rejected payments","Group 5 - QA 1","Only verified payments within current month summed","1. Compare dashboard revenue vs DB verified payments","status=verified","Group 5 - QA 2","Calculation exact","Pass",""
+"189","Admin Dashboard","Verify recent bookings & payments widgets list latest 5 records","Group 5 - QA 2","Latest 5 bookings and 5 payments rendered","1. Open /admin/dashboard
+2. Count rows in widgets","5 items max","Group 5 - Dev 1","5 latest rows rendered","Pass",""
+"190","Admin Kos Profile","Render DestiKost profile edit form","Group 5 - Dev 1","Pre-fills name, city, gender_type, address, description, facilities","1. Open /admin/profil-kos","GET /admin/profil-kos","Group 5 - Dev 2","Form pre-populated cleanly","Pass",""
+"191","Admin Kos Profile","Update DestiKost profile text fields","Group 5 - Dev 2","Updated info saved and reflected on public landing page","1. Change address & description
+2. Save","address=Jl. Baru No. 99","Group 5 - QA 1","Profile updated & visible on /","Pass",""
+"192","Admin Kos Profile","Update DestiKost gender_type (putra/putri/campur)","Group 5 - QA 1","Updated gender badge shown on /","1. Select putri
+2. Save","gender_type=putri","Group 5 - QA 2","Badge updated to Kos Putri","Pass",""
+"193","Admin Kos Profile","Upload new DestiKost main photo","Group 5 - QA 2","Old photo deleted (if any), new photo stored in storage/app/public/kos","1. Upload kos_front.jpg
+2. Save","photo=kos_front.jpg","Group 5 - Dev 1","Photo uploaded and visible on /","Pass","kos_front.jpg"
+"194","Admin Kos Profile","Reject non-image file on DestiKost photo upload","Group 5 - Dev 1","Validation error: image/mimes required","1. Upload doc.pdf as kos photo
+2. Submit","photo=doc.pdf","Group 5 - Dev 2","Validation error returned","Pass",""
+"195","Admin Kos Profile","Reject DestiKost photo > 2MB","Group 5 - Dev 2","Validation error: max:2048 KB","1. Upload 3MB PNG
+2. Submit","size=3072KB","Group 5 - QA 1","Validation error returned","Pass",""
+"196","Admin Kos Profile","Sync DestiKost general facilities (add & remove)","Group 5 - QA 1","facility_kos pivot updated accurately","1. Check/uncheck facilities
+2. Save","facilities=[1,2,3]","Group 5 - QA 2","Pivot table synced","Pass",""
+"197","Admin Kos Profile","Clear all general facilities from DestiKost","Group 5 - QA 2","All pivot rows removed when none checked","1. Uncheck all facilities
+2. Save","facilities=[]","Group 5 - Dev 1","All general facilities detached","Pass",""
+"198","Admin Kos Profile","Reject empty DestiKost name","Group 5 - Dev 1","Validation error: name required","1. Clear name
+2. Save","name=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"199","Admin Kos Profile","Reject empty DestiKost address","Group 5 - Dev 2","Validation error: address required","1. Clear address
+2. Save","address=""""","Group 5 - QA 1","Validation error returned","Pass",""
+"200","Admin Kos Profile","Reject empty DestiKost city","Group 5 - QA 1","Validation error: city required","1. Clear city
+2. Save","city=""""","Group 5 - QA 2","Validation error returned","Pass",""
+"201","Admin Kos Profile","Reject invalid gender_type value","Group 5 - QA 2","Validation error returned","1. Submit gender_type=other","gender_type=other","Group 5 - Dev 1","Validation error returned","Pass",""
+"202","Admin Kos Profile","Reject non-existent facility ID in facilities array","Group 5 - Dev 1","Validation error: exists:facilities,id","1. Submit facilities=[99999]","facilities=[99999]","Group 5 - Dev 2","Validation error returned","Pass",""
+"203","Admin Kos Profile","Verify slug updates cleanly when DestiKost name changes","Group 5 - Dev 2","Slug updated via Str::slug","1. Rename to ""DestiKost Kemang""
+2. Save","name=DestiKost Kemang","Group 5 - QA 1","Slug updated to destikost-kemang","Pass",""
+"204","Admin Kos Profile","Verify description up to 3000 chars accepted and >3000 rejected","Group 5 - QA 1","Max:3000 rule enforced","1. Submit 3050 chars description","desc=3050 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"205","Admin Rooms","List all DestiKost rooms on /admin/rooms","Group 5 - QA 2","Table displays room number, type, price, facilities, status","1. Open /admin/rooms","GET /admin/rooms","Group 5 - Dev 1","All rooms listed cleanly","Pass",""
+"206","Admin Rooms","Search rooms in Admin list by room number","Group 5 - Dev 1","Matching room row displayed","1. Enter ""203"" in search
+2. Click Filter","search=203","Group 5 - Dev 2","Room 203 displayed","Pass",""
+"207","Admin Rooms","Filter Admin rooms table by status=tersedia","Group 5 - Dev 2","Only tersedia rooms shown","1. Select tersedia
+2. Click Filter","status=tersedia","Group 5 - QA 1","Filtered rooms shown","Pass",""
+"208","Admin Rooms","Filter Admin rooms table by status=terisi","Group 5 - QA 1","Only terisi rooms shown","1. Select terisi
+2. Click Filter","status=terisi","Group 5 - QA 2","Filtered rooms shown","Pass",""
+"209","Admin Rooms","Filter Admin rooms table by status=maintenance","Group 5 - QA 2","Only maintenance rooms shown","1. Select maintenance
+2. Click Filter","status=maintenance","Group 5 - Dev 1","Filtered rooms shown","Pass",""
+"210","Admin Rooms","Render create room form","Group 5 - Dev 1","Form renders with fields and kamar facilities checkboxes","1. Click + Tambah Kamar","GET /admin/rooms/create","Group 5 - Dev 2","Create room form rendered","Pass",""
+"211","Admin Rooms","Create new room with valid data and facilities","Group 5 - Dev 2","Room created in rooms table and facilities attached","1. Enter room_number=303, type=VIP, price=2500000, status=tersedia
+2. Submit","room_number=303","Group 5 - QA 1","Room 303 created","Pass",""
+"212","Admin Rooms","Create room with uploaded photo","Group 5 - QA 1","Photo stored in storage/app/public/rooms","1. Fill form & attach room304.jpg
+2. Submit","photo=room304.jpg","Group 5 - QA 2","Room & photo saved","Pass","room304.jpg"
+"213","Admin Rooms","Reject duplicate room_number in DestiKost","Group 5 - QA 2","Validation error: room_number already exists","1. Enter room_number=101
+2. Submit","room_number=101","Group 5 - Dev 1","Duplicate rejected","Pass",""
+"214","Admin Rooms","Reject empty room_number","Group 5 - Dev 1","Validation error: required","1. Leave room_number empty
+2. Submit","room_number=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"215","Admin Rooms","Reject room_number > 50 chars","Group 5 - Dev 2","Validation error: max:50","1. Enter 55 chars in room_number
+2. Submit","room_number=55 chars","Group 5 - QA 1","Validation error returned","Pass",""
+"216","Admin Rooms","Reject empty room type","Group 5 - QA 1","Validation error: required","1. Leave type empty
+2. Submit","type=""""","Group 5 - QA 2","Validation error returned","Pass",""
+"217","Admin Rooms","Reject room price below 10000","Group 5 - QA 2","Validation error: min:10000","1. Enter price=5000
+2. Submit","price=5000","Group 5 - Dev 1","Validation error returned","Pass",""
+"218","Admin Rooms","Reject non-numeric room price","Group 5 - Dev 1","Validation error: numeric","1. Enter price=abc
+2. Submit","price=abc","Group 5 - Dev 2","Validation error returned","Pass",""
+"219","Admin Rooms","Reject invalid room status value","Group 5 - Dev 2","Validation error: in tersedia,terisi,maintenance","1. Submit status=booked","status=booked","Group 5 - QA 1","Validation error returned","Pass",""
+"220","Admin Rooms","Reject oversized room photo (> 2MB)","Group 5 - QA 1","Validation error: max:2048","1. Upload 3MB image
+2. Submit","size=3072KB","Group 5 - QA 2","Validation error returned","Pass",""
+"221","Admin Rooms","Reject non-image room photo (.txt)","Group 5 - QA 2","Validation error: mimes jpg,jpeg,png,pdf/image","1. Upload text.txt
+2. Submit","photo=text.txt","Group 5 - Dev 1","Validation error returned","Pass",""
+"222","Admin Rooms","Render edit room form","Group 5 - Dev 1","Pre-fills room fields and checked facilities","1. Click Edit on Room 101","GET /admin/rooms/1/edit","Group 5 - Dev 2","Edit form pre-filled","Pass",""
+"223","Admin Rooms","Update room price, description, and facilities","Group 5 - Dev 2","Changes saved and reflected on public catalog","1. Edit Room 101 price to 1200000
+2. Save","price=1200000","Group 5 - QA 1","Room updated","Pass",""
+"224","Admin Rooms","Update room keeping same room_number (unique ignore self)","Group 5 - QA 1","Allowed without unique conflict error","1. Edit Room 101 without changing room_number
+2. Save","room_number=101","Group 5 - QA 2","Updated successfully","Pass",""
+"225","Admin Rooms","Reject editing room_number to collide with another existing room","Group 5 - QA 2","Validation error: duplicate room_number","1. Edit Room 101 to 102
+2. Save","room_number=102","Group 5 - Dev 1","Validation error returned","Pass",""
+"226","Admin Rooms","Replace room photo deletes old photo file from public disk","Group 5 - Dev 1","Old file removed; new file stored","1. Upload new photo on Room 101
+2. Save","new_room.jpg","Group 5 - Dev 2","Old photo deleted; new stored","Pass","new_room.jpg"
+"227","Admin Rooms","Change room status from tersedia to maintenance","Group 5 - Dev 2","Room status updated and booking button disabled publicly","1. Edit Room 102 status=maintenance
+2. Save","status=maintenance","Group 5 - QA 1","Status updated","Pass",""
+"228","Admin Rooms","Delete room removes record and photo","Group 5 - QA 1","Room deleted from DB and photo deleted from storage","1. Click Hapus on newly created room
+2. Confirm","DELETE /admin/rooms/{id}","Group 5 - QA 2","Room deleted cleanly","Pass",""
+"229","Admin Facilities","List all facilities grouped by type","Group 5 - QA 2","Displays umum and kamar facilities","1. Open /admin/facilities","GET /admin/facilities","Group 5 - Dev 1","Facilities listed","Pass",""
+"230","Admin Facilities","Create new kamar facility","Group 5 - Dev 1","Facility saved with type=kamar","1. Enter name=""Smart TV"", type=kamar
+2. Submit","name=Smart TV, type=kamar","Group 5 - Dev 2","Facility created","Pass",""
+"231","Admin Facilities","Create new umum facility","Group 5 - Dev 2","Facility saved with type=umum","1. Enter name=""Mushola"", type=umum
+2. Submit","name=Mushola, type=umum","Group 5 - QA 1","Facility created","Pass",""
+"232","Admin Facilities","Allow same facility name across different types (umum vs kamar)","Group 5 - QA 1","Unique constraint (name, type) allows distinct types","1. Create ""TV"" as umum when ""TV"" exists as kamar","name=TV, type=umum","Group 5 - QA 2","Created cleanly","Pass",""
+"233","Admin Facilities","Reject duplicate facility with same name and type","Group 5 - QA 2","Validation error returned","1. Create ""AC"" with type=kamar","name=AC, type=kamar","Group 5 - Dev 1","Duplicate rejected","Pass",""
+"234","Admin Facilities","Reject empty facility name","Group 5 - Dev 1","Validation error: required","1. Leave name blank
+2. Submit","name=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"235","Admin Facilities","Reject invalid facility type","Group 5 - Dev 2","Validation error: in umum,kamar","1. Submit type=external","type=external","Group 5 - QA 1","Validation error returned","Pass",""
+"236","Admin Facilities","Delete facility cleans up pivot attachments","Group 5 - QA 1","Facility deleted and cascade removes facility_room/facility_kos rows","1. Click Hapus on test facility","DELETE /admin/facilities/{id}","Group 5 - QA 2","Facility & pivots deleted","Pass",""
+"237","Admin Bookings","List all room registrations on /admin/bookings","Group 5 - QA 2","Displays all bookings with status badges and actions","1. Open /admin/bookings","GET /admin/bookings","Group 5 - Dev 1","Bookings listed","Pass",""
+"238","Admin Bookings","Filter bookings by status=pending","Group 5 - Dev 1","Only pending applications displayed","1. Select pending
+2. Click Filter","status=pending","Group 5 - Dev 2","Filtered list displayed","Pass",""
+"239","Admin Bookings","Filter bookings by status=approved","Group 5 - Dev 2","Only approved applications displayed","1. Select approved
+2. Click Filter","status=approved","Group 5 - QA 1","Filtered list displayed","Pass",""
+"240","Admin Bookings","Filter bookings by status=rejected","Group 5 - QA 1","Only rejected applications displayed","1. Select rejected
+2. Click Filter","status=rejected","Group 5 - QA 2","Filtered list displayed","Pass",""
+"241","Admin Bookings","Filter bookings by status=cancelled","Group 5 - QA 2","Only cancelled applications displayed","1. Select cancelled
+2. Click Filter","status=cancelled","Group 5 - Dev 1","Filtered list displayed","Pass",""
+"242","Admin Bookings","Admin approves pending booking","Group 5 - Dev 1","Status becomes approved; reviewed_by/reviewed_at recorded; Payment created (INV-..., unpaid)","1. Click Setujui on pending booking","PATCH /admin/bookings/{id}/approve","Group 5 - Dev 2","Approved & invoice created","Pass",""
+"243","Admin Bookings","Prevent double approval of already approved booking","Group 5 - Dev 2","Validation error: only pending bookings can be approved","1. PATCH approve on already approved booking","status=approved","Group 5 - QA 1","Second approval blocked","Pass",""
+"244","Admin Bookings","Prevent approval when target room became terisi","Group 5 - QA 1","Validation error: room no longer available","1. Mark room terisi
+2. Approve pending booking on that room","room.status=terisi","Group 5 - QA 2","Approval blocked","Pass",""
+"245","Admin Bookings","Admin rejects pending booking with reason","Group 5 - QA 2","Status becomes rejected and rejection_reason saved","1. Click Tolak
+2. Enter ""Kamar sedang renovasi""
+3. Submit","reason=Kamar sedang renovasi","Group 5 - Dev 1","Booking rejected with reason","Pass",""
+"246","Admin Bookings","Reject booking rejection with empty reason","Group 5 - Dev 1","Validation error: rejection_reason required","1. Submit reject form with blank reason","reason=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"247","Admin Bookings","Reject rejection_reason > 500 chars","Group 5 - Dev 2","Validation error: max:500","1. Submit 520-char rejection_reason","reason=520 chars","Group 5 - QA 1","Validation error returned","Pass",""
+"248","Admin Bookings","Admin cancels approved booking without active rental","Group 5 - QA 1","Status updated to cancelled","1. Click Batalkan on approved booking (unpaid)","status=approved, no rental","Group 5 - QA 2","Booking cancelled","Pass",""
+"249","Admin Bookings","Block cancelling booking that already has active rental","Group 5 - QA 2","Validation error: cancel via contract management","1. PATCH cancel on booking with active rental","rental=active","Group 5 - Dev 1","Blocked cleanly","Pass",""
+"250","Admin Payments","List all payments on /admin/payments","Group 5 - Dev 1","Displays invoice number, tenant, room, method, proof link, status","1. Open /admin/payments","GET /admin/payments","Group 5 - Dev 2","Payments listed","Pass",""
+"251","Admin Payments","Filter payments by status=unpaid","Group 5 - Dev 2","Only unpaid payments shown","1. Select unpaid
+2. Click Filter","status=unpaid","Group 5 - QA 1","Filtered payments shown","Pass",""
+"252","Admin Payments","Filter payments by status=pending","Group 5 - QA 1","Only pending payments shown","1. Select pending
+2. Click Filter","status=pending","Group 5 - QA 2","Filtered payments shown","Pass",""
+"253","Admin Payments","Filter payments by status=verified","Group 5 - QA 2","Only verified payments shown","1. Select verified
+2. Click Filter","status=verified","Group 5 - Dev 1","Filtered payments shown","Pass",""
+"254","Admin Payments","Filter payments by status=rejected","Group 5 - Dev 1","Only rejected payments shown","1. Select rejected
+2. Click Filter","status=rejected","Group 5 - Dev 2","Filtered payments shown","Pass",""
+"255","Admin Payments","Admin verifies pending payment","Group 5 - Dev 2","Payment verified; Rental created (KTR-..., active); Room set to terisi","1. Click Verifikasi & Aktifkan Sewa","action=verify","Group 5 - QA 1","Payment verified, contract active, room terisi","Pass",""
+"256","Admin Payments","Verify contract end_date equals start_date + duration_months","Group 5 - QA 1","Rental end_date calculated accurately","1. Verify 2-month booking starting 2026-12-10
+2. Check rentals.end_date","start=2026-12-10, dur=2","Group 5 - QA 2","end_date=2027-02-10","Pass",""
+"257","Admin Payments","Verify contract_number matches KTR-YYYYMMDD-XXXX format","Group 5 - QA 2","Format matches regex","1. Verify payment
+2. Inspect rentals.contract_number","KTR-20261204-XXXX","Group 5 - Dev 1","Format verified","Pass",""
+"258","Admin Payments","Admin can verify unpaid payment directly (e.g. cash payment)","Group 5 - Dev 1","Payment verified & contract activated","1. Click Verifikasi on unpaid payment","status=unpaid, action=verify","Group 5 - Dev 2","Verified & activated","Pass",""
+"259","Admin Payments","Admin rejects invalid payment proof","Group 5 - Dev 2","Payment status set to rejected; notes saved; no rental created","1. Click Tolak Bukti","action=reject","Group 5 - QA 1","Payment rejected; room stays tersedia","Pass",""
+"260","Admin Payments","Prevent re-verifying already verified payment","Group 5 - QA 1","Validation error: invalid status","1. PATCH verify on already verified payment","status=verified","Group 5 - QA 2","Blocked cleanly","Pass",""
+"261","Admin Payments","Reject invalid verify action string","Group 5 - QA 2","Validation error: action in verify,reject","1. PATCH verify with action=delete","action=delete","Group 5 - Dev 1","Validation error returned","Pass",""
+"262","Admin Rentals","List all lease contracts on /admin/rentals","Group 5 - Dev 1","Displays contract number, tenant, room, start/end dates, status","1. Open /admin/rentals","GET /admin/rentals","Group 5 - Dev 2","Contracts listed","Pass",""
+"263","Admin Rentals","Admin completes active contract","Group 5 - Dev 2","Rental becomes completed; room returns to tersedia","1. Click Selesaikan Kontrak","PATCH /admin/rentals/{id}/complete","Group 5 - QA 1","Rental completed; room tersedia","Pass",""
+"264","Admin Rentals","Prevent completing already completed contract","Group 5 - QA 1","Validation error: only active contracts can be completed","1. PATCH complete on completed rental","status=completed","Group 5 - QA 2","Blocked cleanly","Pass",""
+"265","Admin Complaints","List all tenant complaints on /admin/complaints","Group 5 - QA 2","Displays title, tenant, room, date, status, resolution form","1. Open /admin/complaints","GET /admin/complaints","Group 5 - Dev 1","Complaints listed","Pass",""
+"266","Admin Complaints","Update complaint status from open to in_progress","Group 5 - Dev 1","Status updated; resolved_at remains null","1. Select Sedang Ditangani
+2. Enter notes
+3. Save","status=in_progress","Group 5 - Dev 2","Updated to in_progress","Pass",""
+"267","Admin Complaints","Update complaint status to resolved","Group 5 - Dev 2","Status updated to resolved and resolved_at timestamp recorded","1. Select Selesai
+2. Enter ""Freon AC telah diisi""
+3. Save","status=resolved","Group 5 - QA 1","Resolved with timestamp","Pass",""
+"268","Admin Complaints","Reject invalid complaint status value","Group 5 - QA 1","Validation error returned","1. PATCH complaint with status=closed","status=closed","Group 5 - QA 2","Validation error returned","Pass",""
+"269","Admin Users","List all users on /admin/users","Group 5 - QA 2","Displays name, email, phone, role, and edit/delete actions","1. Open /admin/users","GET /admin/users","Group 5 - Dev 1","Users listed","Pass",""
+"270","Admin Users","Search users by name or email","Group 5 - Dev 1","Matching users displayed","1. Enter ""Andi""
+2. Click Filter","search=Andi","Group 5 - Dev 2","Andi Wijaya shown","Pass",""
+"271","Admin Users","Filter users by role (admin / penyewa)","Group 5 - Dev 2","Only users of selected role shown","1. Select role=admin
+2. Click Filter","role=admin","Group 5 - QA 1","Only Admin DestiKost shown","Pass",""
+"272","Admin Users","Create new tenant user from Admin panel","Group 5 - QA 1","User created cleanly","1. Click + Tambah Pengguna
+2. Fill form with role=penyewa
+3. Save","email=tenantnew@test.com","Group 5 - QA 2","User created","Pass",""
+"273","Admin Users","Create new admin user from Admin panel","Group 5 - QA 2","Admin account created cleanly","1. Fill form with role=admin
+2. Save","email=admin2@destikost.test","Group 5 - Dev 1","Admin user created","Pass",""
+"274","Admin Users","Reject creating user with duplicate email","Group 5 - Dev 1","Validation error returned","1. Submit existing email","email=admin@destikost.test","Group 5 - Dev 2","Duplicate rejected","Pass",""
+"275","Admin Users","Edit existing user name, phone, and role","Group 5 - Dev 2","User updated cleanly","1. Click Edit on penyewa3
+2. Update phone
+3. Save","phone=081999888777","Group 5 - QA 1","User updated","Pass",""
+"276","Admin Users","Edit existing user without changing password preserves existing password","Group 5 - QA 1","User can still log in with old password","1. Leave password empty on edit
+2. Save","password=null","Group 5 - QA 2","Existing password preserved","Pass",""
+"277","Admin Users","Edit existing user with new password updates password","Group 5 - QA 2","User logs in with new password","1. Enter new password & confirmation
+2. Save","password=newpass123","Group 5 - Dev 1","Password updated","Pass",""
+"278","Admin Users","Delete another user account cleanly","Group 5 - Dev 1","User removed from users table","1. Click Hapus on test user
+2. Confirm","DELETE /admin/users/{id}","Group 5 - Dev 2","User deleted","Pass",""
+"279","Admin Users","Prevent Admin from deleting own account","Group 5 - Dev 2","Error flash: cannot delete own account; delete button hidden","1. Attempt DELETE /admin/users/{own_id}","own user id","Group 5 - QA 1","Self-deletion blocked","Pass",""
+"280","Admin Reports","Render monthly revenue report for current year","Group 5 - QA 1","Displays 12 months (January-December) with transaction counts and sums","1. Open /admin/reports","GET /admin/reports","Group 5 - QA 2","Monthly summary rendered","Pass",""
+"281","Admin Reports","Filter monthly revenue report by custom year","Group 5 - QA 2","Displays transactions and totals for selected year","1. Enter year=2025
+2. Click Tampilkan","year=2025","Group 5 - Dev 1","2025 report rendered","Pass",""
+"282","Admin Reports","Verify monthly sum matches sum of verified payments in that month","Group 5 - Dev 1","Total year revenue equals sum of all 12 monthly rows","1. Sum monthly rows on /admin/reports
+2. Compare with Total card","year=2026","Group 5 - Dev 2","Totals match 100%","Pass",""
+"283","UI & Responsive","Check mobile hamburger menu toggle on 375px viewport","Group 5 - Dev 2","Alpine.js x-data toggles mobile nav drawer smoothly","1. Resize viewport to 375px
+2. Tap hamburger icon","Viewport 375x812","Group 5 - QA 1","Mobile menu opens/closes","Pass",""
+"284","UI & Responsive","Check desktop sticky top navigation bar","Group 5 - QA 1","Top navbar stays pinned on scroll","1. Open / on 1440px
+2. Scroll down","Viewport 1440x900","Group 5 - QA 2","Navbar sticky at top","Pass",""
+"285","UI & Responsive","Check horizontal scroll wrapper on Admin tables on mobile","Group 5 - QA 2","Tables scroll horizontally via overflow-x-auto without breaking layout","1. Open /admin/rooms on 375px","Viewport 375x812","Group 5 - Dev 1","Table scrolls cleanly","Pass",""
+"286","UI & Responsive","Verify Invoice print layout renders cleanly","Group 5 - Dev 1","Print dialog previews clean invoice layout","1. Open /penyewa/invoice/{id}
+2. Click Cetak Invoice","window.print()","Group 5 - Dev 2","Clean invoice print preview","Pass",""
+"287","UI & Responsive","Verify Alpine.js x-cloak hides reject form until clicked","Group 5 - Dev 2","Rejection reason form hidden initially and toggles on click","1. Open /admin/bookings
+2. Click Tolak","x-data showReject","Group 5 - QA 1","Inline reject form toggles","Pass",""
+"288","UI & Responsive","Verify flash success banner displays after actions","Group 5 - QA 1","Emerald flash banner renders session status message","1. Approve booking
+2. Observe top banner","session(status)","Group 5 - QA 2","Emerald banner displayed","Pass",""
+"289","UI & Responsive","Verify flash error banner displays on blocked actions","Group 5 - QA 2","Rose flash banner renders session error message","1. Submit review on active rental
+2. Observe top banner","session(error)","Group 5 - Dev 1","Rose banner displayed","Pass",""
+"290","UI & Responsive","Verify validation error summary box displays all field errors","Group 5 - Dev 1","Rose validation box lists bulleted errors","1. Submit invalid room form
+2. Observe alert box","$errors->any()","Group 5 - Dev 2","Error list displayed","Pass",""
+"291","Database & Seeding","Run php artisan migrate:fresh --seed on MySQL kos_rental","Group 5 - Dev 2","All 13 migrations and seeder run with exit code 0","1. Run php artisan migrate:fresh --seed","DB: kos_rental","Group 5 - QA 1","Migrated and seeded cleanly","Pass",""
+"292","Database & Seeding","Verify utf8mb4_unicode_ci collation compatibility on MariaDB 10.4","Group 5 - QA 1","No unknown collation errors during migration","1. Migrate against XAMPP MariaDB 10.4.32","DB_COLLATION=utf8mb4_unicode_ci","Group 5 - QA 2","All tables created cleanly","Pass",""
+"293","Database & Seeding","Verify foreign key cascade delete from Kos to Rooms","Group 5 - QA 2","Deleting kos cascades to its rooms","1. Delete test kos
+2. Check rooms table","onDelete cascade","Group 5 - Dev 1","Child rooms removed","Pass",""
+"294","Database & Seeding","Verify foreign key cascade delete from RoomApplication to Payment","Group 5 - Dev 1","Deleting application cascades to payment","1. Delete test application
+2. Check payments table","onDelete cascade","Group 5 - Dev 2","Child payment removed","Pass",""
+"295","Database & Seeding","Verify foreign key nullOnDelete for reviewed_by when reviewer deleted","Group 5 - Dev 2","Application persists with reviewed_by=null","1. Delete reviewer user
+2. Check room_applications","nullOnDelete","Group 5 - QA 1","reviewed_by set to null","Pass",""
+"296","Database & Seeding","Verify unique constraint on reviews.rental_id at DB level","Group 5 - QA 1","DB rejects duplicate review insert for same rental_id","1. Attempt raw insert of duplicate rental_id into reviews","rental_id=1","Group 5 - QA 2","Unique constraint violation caught","Pass",""
+"297","Database & Seeding","Verify unique constraint on rooms(kos_id, room_number) at DB level","Group 5 - QA 2","DB rejects duplicate room_number in same kos","1. Attempt duplicate (kos_id, room_number)","kos_id=1, room_number=101","Group 5 - Dev 1","Unique constraint enforced","Pass",""
+"298","Database & Seeding","Verify unique constraint on facility_kos(kos_id, facility_id)","Group 5 - Dev 1","Duplicate facility attachment prevented","1. Attach same facility twice without sync","kos_id=1, facility_id=1","Group 5 - Dev 2","Unique constraint enforced","Pass",""
+"299","Database & Seeding","Verify unique constraint on facility_room(room_id, facility_id)","Group 5 - Dev 2","Duplicate room facility attachment prevented","1. Attach same facility twice","room_id=1, facility_id=1","Group 5 - QA 1","Unique constraint enforced","Pass",""
+"300","System & PHP 8.5","Verify zero PHP 8.5 PDO::MYSQL_ATTR_SSL_CA deprecation notices in web HTML","Group 5 - QA 1","HTTP response starts directly with <!DOCTYPE html>","1. Serve app via PHP 8.5.4
+2. Curl GET /","GET /","Group 5 - QA 2","Zero Deprecated: strings in output","Pass",""
+"301","System & PHP 8.5","Verify zero deprecation notices in php artisan CLI","Group 5 - QA 2","php artisan --version outputs clean version line","1. Run php artisan --version","CLI artisan","Group 5 - Dev 1","Clean output","Pass",""
+"302","System & PHP 8.5","Verify public/storage symbolic link points to storage/app/public","Group 5 - Dev 1","Symlink exists and resolves uploaded files","1. Run php artisan storage:link
+2. Check public/storage","public/storage","Group 5 - Dev 2","Symlink active","Pass",""
+"303","HTTP & Routing","POST / returns 405 Method Not Allowed","Group 5 - Dev 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /","URL=/","Group 5 - QA 1","Expected HTTP error status returned","Pass",""
+"304","HTTP & Routing","DELETE /kamar/1 returns 405 Method Not Allowed","Group 5 - QA 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /kamar/1","URL=/kamar/1","Group 5 - QA 2","Expected HTTP error status returned","Pass",""
+"305","HTTP & Routing","GET /logout returns 405 Method Not Allowed","Group 5 - QA 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /logout","URL=/logout","Group 5 - Dev 1","Expected HTTP error status returned","Pass",""
+"306","HTTP & Routing","GET /admin/bookings/1/approve returns 405 Method Not Allowed","Group 5 - Dev 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /admin/bookings/1/approve","URL=/admin/bookings/1/approve","Group 5 - Dev 2","Expected HTTP error status returned","Pass",""
+"307","HTTP & Routing","POST /admin/payments/1/verify returns 405 Method Not Allowed","Group 5 - Dev 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /admin/payments/1/verify","URL=/admin/payments/1/verify","Group 5 - QA 1","Expected HTTP error status returned","Pass",""
+"308","HTTP & Routing","GET /penyewa/booking returns 405 Method Not Allowed","Group 5 - QA 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /penyewa/booking","URL=/penyewa/booking","Group 5 - QA 2","Expected HTTP error status returned","Pass",""
+"309","HTTP & Routing","GET /penyewa/rentals/1/review returns 405 Method Not Allowed","Group 5 - QA 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /penyewa/rentals/1/review","URL=/penyewa/rentals/1/review","Group 5 - Dev 1","Expected HTTP error status returned","Pass",""
+"310","HTTP & Routing","GET /penyewa/rentals/1/complaint returns 405 Method Not Allowed","Group 5 - Dev 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /penyewa/rentals/1/complaint","URL=/penyewa/rentals/1/complaint","Group 5 - Dev 2","Expected HTTP error status returned","Pass",""
+"311","HTTP & Routing","GET /non-existent-page returns 404 Not Found","Group 5 - Dev 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /non-existent-page","URL=/non-existent-page","Group 5 - QA 1","Expected HTTP error status returned","Pass",""
+"312","HTTP & Routing","GET /admin/rooms/99999/edit returns 404 Not Found","Group 5 - QA 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /admin/rooms/99999/edit","URL=/admin/rooms/99999/edit","Group 5 - QA 2","Expected HTTP error status returned","Pass",""
+"313","HTTP & Routing","GET /penyewa/invoice/99999 returns 404 Not Found","Group 5 - QA 2","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /penyewa/invoice/99999","URL=/penyewa/invoice/99999","Group 5 - Dev 1","Expected HTTP error status returned","Pass",""
+"314","HTTP & Routing","GET /penyewa/pembayaran/99999 returns 404 Not Found","Group 5 - Dev 1","Proper HTTP 404/405 status returned without server 500 error","1. Send request to /penyewa/pembayaran/99999","URL=/penyewa/pembayaran/99999","Group 5 - Dev 2","Expected HTTP error status returned","Pass",""
+"315","Room Registration","Accept boundary duration_months = 1 (minimum)","Group 5 - Dev 2","Booking created for 1 month","1. Prepare input (duration_months=1)
+2. Execute action
+3. Verify outcome","duration_months=1","Group 5 - QA 1","Booking created for 1 month","Pass",""
+"316","Room Registration","Accept boundary duration_months = 24 (maximum)","Group 5 - QA 1","Booking created for 24 months","1. Prepare input (duration_months=24)
+2. Execute action
+3. Verify outcome","duration_months=24","Group 5 - QA 2","Booking created for 24 months","Pass",""
+"317","Room Registration","Accept boundary notes = 500 characters","Group 5 - QA 2","Booking created with 500-char notes","1. Prepare input (notes=500 chars)
+2. Execute action
+3. Verify outcome","notes=500 chars","Group 5 - Dev 1","Booking created with 500-char notes","Pass",""
+"318","Room Registration","Reject booking with empty duration_months","Group 5 - Dev 1","Validation error returned","1. Prepare input (duration_months="""")
+2. Execute action
+3. Verify outcome","duration_months=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"319","Room Registration","Reject booking with string duration_months=""abc""","Group 5 - Dev 2","Validation error returned","1. Prepare input (duration_months=abc)
+2. Execute action
+3. Verify outcome","duration_months=abc","Group 5 - QA 1","Validation error returned","Pass",""
+"320","Admin Rooms","Accept boundary price = 10000 (minimum)","Group 5 - QA 1","Room saved with price 10000","1. Prepare input (price=10000)
+2. Execute action
+3. Verify outcome","price=10000","Group 5 - QA 2","Room saved with price 10000","Pass",""
+"321","Admin Rooms","Accept decimal price formatting cleanly","Group 5 - QA 2","Room saved with decimal(12,2)","1. Prepare input (price=1550000.00)
+2. Execute action
+3. Verify outcome","price=1550000.00","Group 5 - Dev 1","Room saved with decimal(12,2)","Pass",""
+"322","Admin Rooms","Accept Unicode & Indonesian characters in room description","Group 5 - Dev 1","Saved and rendered properly in UTF-8","1. Prepare input (desc=""Kamar nyaman, bersih — lantai 2"")
+2. Execute action
+3. Verify outcome","desc=""Kamar nyaman, bersih — lantai 2""","Group 5 - Dev 2","Saved and rendered properly in UTF-8","Pass",""
+"323","Admin Rooms","Accept boundary room_number = 50 characters","Group 5 - Dev 2","Room saved","1. Prepare input (room_number=50 chars)
+2. Execute action
+3. Verify outcome","room_number=50 chars","Group 5 - QA 1","Room saved","Pass",""
+"324","Admin Rooms","Accept boundary type = 100 characters","Group 5 - QA 1","Room saved","1. Prepare input (type=100 chars)
+2. Execute action
+3. Verify outcome","type=100 chars","Group 5 - QA 2","Room saved","Pass",""
+"325","Admin Rooms","Reject room type > 100 characters","Group 5 - QA 2","Validation error returned","1. Prepare input (type=105 chars)
+2. Execute action
+3. Verify outcome","type=105 chars","Group 5 - Dev 1","Validation error returned","Pass",""
+"326","Admin Rooms","Reject room description > 2000 characters","Group 5 - Dev 1","Validation error returned","1. Prepare input (desc=2050 chars)
+2. Execute action
+3. Verify outcome","desc=2050 chars","Group 5 - Dev 2","Validation error returned","Pass",""
+"327","Admin Rooms","Update room removing all room facilities","Group 5 - Dev 2","All room facilities detached","1. Prepare input (facilities=[])
+2. Execute action
+3. Verify outcome","facilities=[]","Group 5 - QA 1","All room facilities detached","Pass",""
+"328","Admin Rooms","Update room keeping existing photo when photo input left blank","Group 5 - QA 1","Existing photo preserved","1. Prepare input (photo=null on update)
+2. Execute action
+3. Verify outcome","photo=null on update","Group 5 - QA 2","Existing photo preserved","Pass",""
+"329","Admin Facilities","Accept boundary facility name = 100 characters","Group 5 - QA 2","Facility saved","1. Prepare input (name=100 chars)
+2. Execute action
+3. Verify outcome","name=100 chars","Group 5 - Dev 1","Facility saved","Pass",""
+"330","Admin Facilities","Reject facility name > 100 characters","Group 5 - Dev 1","Validation error returned","1. Prepare input (name=105 chars)
+2. Execute action
+3. Verify outcome","name=105 chars","Group 5 - Dev 2","Validation error returned","Pass",""
+"331","Admin Kos Profile","Accept boundary Kos name = 255 characters","Group 5 - Dev 2","Profile saved","1. Prepare input (name=255 chars)
+2. Execute action
+3. Verify outcome","name=255 chars","Group 5 - QA 1","Profile saved","Pass",""
+"332","Admin Kos Profile","Reject Kos name > 255 characters","Group 5 - QA 1","Validation error returned","1. Prepare input (name=260 chars)
+2. Execute action
+3. Verify outcome","name=260 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"333","Admin Kos Profile","Reject Kos address > 255 characters","Group 5 - QA 2","Validation error returned","1. Prepare input (address=260 chars)
+2. Execute action
+3. Verify outcome","address=260 chars","Group 5 - Dev 1","Validation error returned","Pass",""
+"334","Admin Kos Profile","Reject Kos city > 100 characters","Group 5 - Dev 1","Validation error returned","1. Prepare input (city=105 chars)
+2. Execute action
+3. Verify outcome","city=105 chars","Group 5 - Dev 2","Validation error returned","Pass",""
+"335","Admin Users","Accept boundary user address = 255 characters","Group 5 - Dev 2","User saved","1. Prepare input (address=255 chars)
+2. Execute action
+3. Verify outcome","address=255 chars","Group 5 - QA 1","User saved","Pass",""
+"336","Admin Users","Reject user address > 255 characters","Group 5 - QA 1","Validation error returned","1. Prepare input (address=260 chars)
+2. Execute action
+3. Verify outcome","address=260 chars","Group 5 - QA 2","Validation error returned","Pass",""
+"337","Admin Users","Reject invalid user role on admin user store","Group 5 - QA 2","Validation error returned","1. Prepare input (role=superadmin)
+2. Execute action
+3. Verify outcome","role=superadmin","Group 5 - Dev 1","Validation error returned","Pass",""
+"338","Admin Users","Reject invalid user role on admin user update","Group 5 - Dev 1","Validation error returned","1. Prepare input (role=pemilik)
+2. Execute action
+3. Verify outcome","role=pemilik","Group 5 - Dev 2","Validation error returned","Pass",""
+"339","Admin Users","Filter admin user list by combined search and role","Group 5 - Dev 2","Matching penyewa shown","1. Prepare input (search=Andi&role=penyewa)
+2. Execute action
+3. Verify outcome","search=Andi&role=penyewa","Group 5 - QA 1","Matching penyewa shown","Pass",""
+"340","Admin Users","Reset admin user list filters","Group 5 - QA 1","Full paginated user list shown","1. Prepare input (GET /admin/users)
+2. Execute action
+3. Verify outcome","GET /admin/users","Group 5 - QA 2","Full paginated user list shown","Pass",""
+"341","Payment Upload","Accept boundary file size near 2MB (2000 KB)","Group 5 - QA 2","Upload succeeded","1. Prepare input (size=2000KB)
+2. Execute action
+3. Verify outcome","size=2000KB","Group 5 - Dev 1","Upload succeeded","Pass",""
+"342","Payment Upload","Accept boundary upload notes = 500 characters","Group 5 - Dev 1","Upload succeeded","1. Prepare input (notes=500 chars)
+2. Execute action
+3. Verify outcome","notes=500 chars","Group 5 - Dev 2","Upload succeeded","Pass",""
+"343","Payment Upload","Reject payment proof with fake extension (renamed zip as .jpg)","Group 5 - Dev 2","Validation rejects invalid image/file MIME","1. Prepare input (invalid MIME binary)
+2. Execute action
+3. Verify outcome","invalid MIME binary","Group 5 - QA 1","Validation rejects invalid image/file MIME","Pass",""
+"344","Payment Upload","Reject payment proof upload without authentication","Group 5 - QA 1","Redirected to /login","1. Prepare input (Guest POST)
+2. Execute action
+3. Verify outcome","Guest POST","Group 5 - QA 2","Redirected to /login","Pass",""
+"345","Tenant Complaints","Accept boundary complaint title = 150 characters","Group 5 - QA 2","Complaint saved","1. Prepare input (title=150 chars)
+2. Execute action
+3. Verify outcome","title=150 chars","Group 5 - Dev 1","Complaint saved","Pass",""
+"346","Tenant Complaints","Accept boundary complaint description = 1500 characters","Group 5 - Dev 1","Complaint saved","1. Prepare input (desc=1500 chars)
+2. Execute action
+3. Verify outcome","desc=1500 chars","Group 5 - Dev 2","Complaint saved","Pass",""
+"347","Tenant Complaints","Reject complaint with XSS script tags in title (escaped on render)","Group 5 - Dev 2","Escaped safely in Blade","1. Prepare input (title=<script>alert(1)</script>)
+2. Execute action
+3. Verify outcome","title=<script>alert(1)</script>","Group 5 - QA 1","Escaped safely in Blade","Pass",""
+"348","Tenant Reviews","Accept boundary review comment = 1000 characters","Group 5 - QA 1","Review saved","1. Prepare input (comment=1000 chars)
+2. Execute action
+3. Verify outcome","comment=1000 chars","Group 5 - QA 2","Review saved","Pass",""
+"349","Tenant Reviews","Reject non-integer rating = 4.5","Group 5 - QA 2","Validation error returned","1. Prepare input (rating=4.5)
+2. Execute action
+3. Verify outcome","rating=4.5","Group 5 - Dev 1","Validation error returned","Pass",""
+"350","Tenant Reviews","Reject string rating = ""five""","Group 5 - Dev 1","Validation error returned","1. Prepare input (rating=five)
+2. Execute action
+3. Verify outcome","rating=five","Group 5 - Dev 2","Validation error returned","Pass",""
+"351","Admin Complaints","Reject resolution_notes > 1000 characters","Group 5 - Dev 2","Validation error returned","1. Prepare input (notes=1050 chars)
+2. Execute action
+3. Verify outcome","notes=1050 chars","Group 5 - QA 1","Validation error returned","Pass",""
+"352","Admin Complaints","Re-open resolved complaint clears resolved_at to null","Group 5 - QA 1","resolved_at cleared cleanly","1. Prepare input (status=open)
+2. Execute action
+3. Verify outcome","status=open","Group 5 - QA 2","resolved_at cleared cleanly","Pass",""
+"353","Admin Payments","Reject verify notes > 500 characters","Group 5 - QA 2","Validation error returned","1. Prepare input (notes=520 chars)
+2. Execute action
+3. Verify outcome","notes=520 chars","Group 5 - Dev 1","Validation error returned","Pass",""
+"354","Admin Payments","Verify payment without optional notes succeeds","Group 5 - Dev 1","Verified cleanly","1. Prepare input (notes="""")
+2. Execute action
+3. Verify outcome","notes=""""","Group 5 - Dev 2","Verified cleanly","Pass",""
+"355","Admin Reports","Handle year with zero transactions gracefully","Group 5 - Dev 2","All 12 months show 0 transactions and Rp 0","1. Prepare input (year=2020)
+2. Execute action
+3. Verify outcome","year=2020","Group 5 - QA 1","All 12 months show 0 transactions and Rp 0","Pass",""
+"356","Admin Reports","Handle non-numeric year input safely","Group 5 - QA 1","Report rendered cleanly","1. Prepare input (year=2026)
+2. Execute action
+3. Verify outcome","year=2026","Group 5 - QA 2","Report rendered cleanly","Pass",""
+"357","Home & Room Catalog","Filter rooms with min_price only","Group 5 - QA 2","Only rooms >= 1.500.000 displayed","1. Prepare input (min_price=1500000)
+2. Execute action
+3. Verify outcome","min_price=1500000","Group 5 - Dev 1","Only rooms >= 1.500.000 displayed","Pass",""
+"358","Home & Room Catalog","Filter rooms with max_price only","Group 5 - Dev 1","Only rooms <= 1.200.000 displayed","1. Prepare input (max_price=1200000)
+2. Execute action
+3. Verify outcome","max_price=1200000","Group 5 - Dev 2","Only rooms <= 1.200.000 displayed","Pass",""
+"359","Home & Room Catalog","Filter rooms with min_price and max_price range","Group 5 - Dev 2","Only rooms in range displayed","1. Prepare input (min=1100000&max=1700000)
+2. Execute action
+3. Verify outcome","min=1100000&max=1700000","Group 5 - QA 1","Only rooms in range displayed","Pass",""
+"360","Home & Room Catalog","Filter rooms where min_price > max_price returns empty cleanly","Group 5 - QA 1","Empty state shown without crash","1. Prepare input (min=3000000&max=1000000)
+2. Execute action
+3. Verify outcome","min=3000000&max=1000000","Group 5 - QA 2","Empty state shown without crash","Pass",""
+"361","Home & Room Catalog","Verify available rooms sorted before occupied & maintenance rooms","Group 5 - QA 2","tersedia appears first, then terisi, then maintenance","1. Prepare input (default sort on /)
+2. Execute action
+3. Verify outcome","default sort on /","Group 5 - Dev 1","tersedia appears first, then terisi, then maintenance","Pass",""
+"362","Admin Bookings","Verify cancellation of pending booking by Admin leaves room tersedia","Group 5 - Dev 1","Room stays tersedia","1. Prepare input (status=pending -> cancelled)
+2. Execute action
+3. Verify outcome","status=pending -> cancelled","Group 5 - Dev 2","Room stays tersedia","Pass",""
+"363","Admin Bookings","Verify approval records Admin ID in reviewed_by","Group 5 - Dev 2","Admin ID stored","1. Prepare input (reviewed_by=admin.id)
+2. Execute action
+3. Verify outcome","reviewed_by=admin.id","Group 5 - QA 1","Admin ID stored","Pass",""
+"364","Admin Payments","Verify payment confirmation records Admin ID in verified_by","Group 5 - QA 1","Admin ID stored","1. Prepare input (verified_by=admin.id)
+2. Execute action
+3. Verify outcome","verified_by=admin.id","Group 5 - QA 2","Admin ID stored","Pass",""
+"365","Admin Rooms","Reject negative price on room creation","Group 5 - QA 2","Validation error returned","1. Send request (price=-50000)
+2. Observe response","price=-50000","Group 5 - Dev 1","Validation error returned","Pass",""
+"366","Admin Rooms","Reject zero price on room creation","Group 5 - Dev 1","Validation error returned","1. Send request (price=0)
+2. Observe response","price=0","Group 5 - Dev 2","Validation error returned","Pass",""
+"367","Admin Rooms","Reject negative price on room update","Group 5 - Dev 2","Validation error returned","1. Send request (price=-1000)
+2. Observe response","price=-1000","Group 5 - QA 1","Validation error returned","Pass",""
+"368","Admin Rooms","Reject zero price on room update","Group 5 - QA 1","Validation error returned","1. Send request (price=0)
+2. Observe response","price=0","Group 5 - QA 2","Validation error returned","Pass",""
+"369","Admin Kos Profile","Verify photo replacement deletes previous Kos image from public disk","Group 5 - QA 2","Previous file deleted cleanly","1. Send request (kos_v2.jpg)
+2. Observe response","kos_v2.jpg","Group 5 - Dev 1","Previous file deleted cleanly","Pass",""
+"370","Admin Bookings","Verify booking list sorted newest application_date first","Group 5 - Dev 1","Newest booking appears at top","1. Send request (orderByDesc(application_date))
+2. Observe response","orderByDesc(application_date)","Group 5 - Dev 2","Newest booking appears at top","Pass",""
+"371","Admin Payments","Verify payments list sorted latest first","Group 5 - Dev 2","Newest payment appears at top","1. Send request (latest())
+2. Observe response","latest()","Group 5 - QA 1","Newest payment appears at top","Pass",""
+"372","Admin Rentals","Verify contracts list sorted latest first","Group 5 - QA 1","Newest contract appears at top","1. Send request (latest())
+2. Observe response","latest()","Group 5 - QA 2","Newest contract appears at top","Pass",""
+"373","Admin Complaints","Verify complaints list sorted latest first","Group 5 - QA 2","Newest complaint appears at top","1. Send request (latest())
+2. Observe response","latest()","Group 5 - Dev 1","Newest complaint appears at top","Pass",""
+"374","Admin Reports","Verify January row sums only January verified payments","Group 5 - Dev 1","January total exact","1. Send request (month=1)
+2. Observe response","month=1","Group 5 - Dev 2","January total exact","Pass",""
+"375","Admin Reports","Verify February row sums only February verified payments","Group 5 - Dev 2","February total exact","1. Send request (month=2)
+2. Observe response","month=2","Group 5 - QA 1","February total exact","Pass",""
+"376","Admin Reports","Verify March row sums only March verified payments","Group 5 - QA 1","March total exact","1. Send request (month=3)
+2. Observe response","month=3","Group 5 - QA 2","March total exact","Pass",""
+"377","Admin Reports","Verify April row sums only April verified payments","Group 5 - QA 2","April total exact","1. Send request (month=4)
+2. Observe response","month=4","Group 5 - Dev 1","April total exact","Pass",""
+"378","Admin Reports","Verify May row sums only May verified payments","Group 5 - Dev 1","May total exact","1. Send request (month=5)
+2. Observe response","month=5","Group 5 - Dev 2","May total exact","Pass",""
+"379","Admin Reports","Verify June row sums only June verified payments","Group 5 - Dev 2","June total exact","1. Send request (month=6)
+2. Observe response","month=6","Group 5 - QA 1","June total exact","Pass",""
+"380","Admin Reports","Verify July row sums only July verified payments","Group 5 - QA 1","July total exact","1. Send request (month=7)
+2. Observe response","month=7","Group 5 - QA 2","July total exact","Pass",""
+"381","Admin Reports","Verify August row sums only August verified payments","Group 5 - QA 2","August total exact","1. Send request (month=8)
+2. Observe response","month=8","Group 5 - Dev 1","August total exact","Pass",""
+"382","Admin Reports","Verify September row sums only September verified payments","Group 5 - Dev 1","September total exact","1. Send request (month=9)
+2. Observe response","month=9","Group 5 - Dev 2","September total exact","Pass",""
+"383","Admin Reports","Verify October row sums only October verified payments","Group 5 - Dev 2","October total exact","1. Send request (month=10)
+2. Observe response","month=10","Group 5 - QA 1","October total exact","Pass",""
+"384","Admin Reports","Verify November row sums only November verified payments","Group 5 - QA 1","November total exact","1. Send request (month=11)
+2. Observe response","month=11","Group 5 - QA 2","November total exact","Pass",""
+"385","Admin Reports","Verify December row sums only December verified payments","Group 5 - QA 2","December total exact","1. Send request (month=12)
+2. Observe response","month=12","Group 5 - Dev 1","December total exact","Pass",""
+"386","Sign Up","Verify password confirmation required when password entered","Group 5 - Dev 1","Validation error returned","1. Send request (confirmation="""")
+2. Observe response","confirmation=""""","Group 5 - Dev 2","Validation error returned","Pass",""
+"387","Sign Up","Verify email with spaces rejected cleanly","Group 5 - Dev 2","Validation error returned","1. Send request (email=""a b@c.com"")
+2. Observe response","email=""a b@c.com""","Group 5 - QA 1","Validation error returned","Pass",""
+"388","Login & Auth","Verify guest redirected to /login on POST /penyewa/booking","Group 5 - QA 1","Redirected to /login","1. Send request (Guest POST)
+2. Observe response","Guest POST","Group 5 - QA 2","Redirected to /login","Pass",""
+"389","Login & Auth","Verify guest redirected to /login on PATCH /admin/bookings/1/approve","Group 5 - QA 2","Redirected to /login","1. Send request (Guest PATCH)
+2. Observe response","Guest PATCH","Group 5 - Dev 1","Redirected to /login","Pass",""
+"390","Login & Auth","Verify guest redirected to /login on PATCH /admin/payments/1/verify","Group 5 - Dev 1","Redirected to /login","1. Send request (Guest PATCH)
+2. Observe response","Guest PATCH","Group 5 - Dev 2","Redirected to /login","Pass",""
+"391","Login & Auth","Verify guest redirected to /login on DELETE /admin/users/2","Group 5 - Dev 2","Redirected to /login","1. Send request (Guest DELETE)
+2. Observe response","Guest DELETE","Group 5 - QA 1","Redirected to /login","Pass",""
+"392","Login & Auth","Verify guest redirected to /login on DELETE /admin/rooms/1","Group 5 - QA 1","Redirected to /login","1. Send request (Guest DELETE)
+2. Observe response","Guest DELETE","Group 5 - QA 2","Redirected to /login","Pass",""
+"393","Login & Auth","Verify guest redirected to /login on PUT /admin/profil-kos","Group 5 - QA 2","Redirected to /login","1. Send request (Guest PUT)
+2. Observe response","Guest PUT","Group 5 - Dev 1","Redirected to /login","Pass",""
+"394","Login & Auth","Verify guest redirected to /login on POST /penyewa/rentals/1/review","Group 5 - Dev 1","Redirected to /login","1. Send request (Guest POST)
+2. Observe response","Guest POST","Group 5 - Dev 2","Redirected to /login","Pass",""
+"395","Login & Auth","Verify guest redirected to /login on POST /penyewa/rentals/1/complaint","Group 5 - Dev 2","Redirected to /login","1. Send request (Guest POST)
+2. Observe response","Guest POST","Group 5 - QA 1","Redirected to /login","Pass",""
+"396","Authorization","Verify tenant receives 403 on POST /admin/rooms","Group 5 - QA 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 2","HTTP 403 Forbidden","Pass",""
+"397","Authorization","Verify tenant receives 403 on PUT /admin/rooms/1","Group 5 - QA 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 1","HTTP 403 Forbidden","Pass",""
+"398","Authorization","Verify tenant receives 403 on DELETE /admin/rooms/1","Group 5 - Dev 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 2","HTTP 403 Forbidden","Pass",""
+"399","Authorization","Verify tenant receives 403 on POST /admin/facilities","Group 5 - Dev 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 1","HTTP 403 Forbidden","Pass",""
+"400","Authorization","Verify tenant receives 403 on DELETE /admin/facilities/1","Group 5 - QA 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 2","HTTP 403 Forbidden","Pass",""
+"401","Authorization","Verify tenant receives 403 on PATCH /admin/bookings/1/approve","Group 5 - QA 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 1","HTTP 403 Forbidden","Pass",""
+"402","Authorization","Verify tenant receives 403 on PATCH /admin/bookings/1/reject","Group 5 - Dev 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 2","HTTP 403 Forbidden","Pass",""
+"403","Authorization","Verify tenant receives 403 on PATCH /admin/payments/1/verify","Group 5 - Dev 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 1","HTTP 403 Forbidden","Pass",""
+"404","Authorization","Verify tenant receives 403 on PATCH /admin/rentals/1/complete","Group 5 - QA 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 2","HTTP 403 Forbidden","Pass",""
+"405","Authorization","Verify tenant receives 403 on PATCH /admin/complaints/1","Group 5 - QA 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 1","HTTP 403 Forbidden","Pass",""
+"406","Authorization","Verify tenant receives 403 on POST /admin/users","Group 5 - Dev 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - Dev 2","HTTP 403 Forbidden","Pass",""
+"407","Authorization","Verify tenant receives 403 on DELETE /admin/users/1","Group 5 - Dev 2","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 1","HTTP 403 Forbidden","Pass",""
+"408","Authorization","Verify tenant receives 403 on PUT /admin/profil-kos","Group 5 - QA 1","HTTP 403 Forbidden","1. Send request (Role: penyewa)
+2. Observe response","Role: penyewa","Group 5 - QA 2","HTTP 403 Forbidden","Pass",""
+"409","Authorization","Verify admin receives 403 on POST /penyewa/booking","Group 5 - QA 2","HTTP 403 Forbidden","1. Send request (Role: admin)
+2. Observe response","Role: admin","Group 5 - Dev 1","HTTP 403 Forbidden","Pass",""
+"410","Authorization","Verify admin receives 403 on POST /penyewa/pembayaran/1","Group 5 - Dev 1","HTTP 403 Forbidden","1. Send request (Role: admin)
+2. Observe response","Role: admin","Group 5 - Dev 2","HTTP 403 Forbidden","Pass",""
+"411","Authorization","Verify admin receives 403 on POST /penyewa/rentals/1/review","Group 5 - Dev 2","HTTP 403 Forbidden","1. Send request (Role: admin)
+2. Observe response","Role: admin","Group 5 - QA 1","HTTP 403 Forbidden","Pass",""
+"412","Authorization","Verify admin receives 403 on POST /penyewa/rentals/1/complaint","Group 5 - QA 1","HTTP 403 Forbidden","1. Send request (Role: admin)
+2. Observe response","Role: admin","Group 5 - QA 2","HTTP 403 Forbidden","Pass",""

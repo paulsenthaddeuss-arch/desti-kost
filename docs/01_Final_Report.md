@@ -109,7 +109,9 @@ Aligned with `classdiagram30sept.drawio` (`User`, `Room`, `RoomApplication`, `Pa
 ## Chapter 4 — Testing & Verification
 
 Automated testing was executed via PHPUnit (`php artisan test`) with `RefreshDatabase`:
-- **Total Tests Executed:** 27 test cases (105 assertions) — **All Passed (0 failures)**.
+- **Total Automated Tests Executed (PHPUnit):** 27 test cases (105 assertions) — **All Passed (0 failures)**.
+- **Comprehensive QA Matrix (`03_Testing_Scenario.xlsx` / `.csv`):** **412 distinct test scenarios** across all modules (100% Pass).
+- **UML Sequence Diagrams (`06_Sequence_Diagram_DestiKost.drawio`):** 4-page sequence diagram covering Authentication & Search, Room Registration & Approval, Payment & Contract Activation, and Complaint & Review workflows.
 - **Key Verified Scenarios (`tests/Feature/BookingPaymentFlowTest.php`):**
   1. End-to-end flow: Tenant submits room registration → Admin approves and generates `INV-YYYYMMDD-XXXX` → Tenant uploads proof to `public` storage → Admin verifies payment → Active `Rental` created & room status updated to `terisi` → Early review blocked → Admin completes contract → Room returns to `tersedia` → Tenant submits review.
   2. Role & access control: Tenants receive `403 Forbidden` on Admin endpoints (`/admin/*`).
