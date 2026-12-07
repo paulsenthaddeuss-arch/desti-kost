@@ -8,12 +8,12 @@
 
 ## Team Members (Group 5)
 
-| No | Full Name | Student ID (NIM) | Role |
+| No | Full Name | Testing Scenario Range | Role |
 |---|---|---|---|
-| 1 | [Placeholder: Member 1 Name] | [Placeholder: Student ID] | Project Manager / System Analyst |
-| 2 | [Placeholder: Member 2 Name] | [Placeholder: Student ID] | Backend Developer |
-| 3 | [Placeholder: Member 3 Name] | [Placeholder: Student ID] | Frontend Developer |
-| 4 | [Placeholder: Member 4 Name] | [Placeholder: Student ID] | QA & Documentation |
+| 1 | Azka | Test Case ID 1 – 103 (103 cases) | Project Manager / System Analyst |
+| 2 | Firhan | Test Case ID 104 – 206 (103 cases) | Backend Developer |
+| 3 | Ethan | Test Case ID 207 – 309 (103 cases) | Frontend Developer |
+| 4 | Paulsen | Test Case ID 310 – 412 (103 cases) | QA & Documentation |
 
 ---
 

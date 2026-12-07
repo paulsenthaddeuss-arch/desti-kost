@@ -2,8 +2,12 @@
 
 - **Total Test Cases:** 412 (exceeds minimum 300 requirement)
 - **Status:** 412 Passed, 0 Failed
-- **Template Columns:** `Test Case ID, Module, Test Scenario, Created By, Expected Result, Test Steps, Test Data, Executed By, Actual Result, Status, Attachments`
-- **Full Matrix Files:** `03_Testing_Scenario.xlsx` and `03_Testing_Scenario.csv`
+- **Assignee Distribution:**
+  - **Azka:** Test Case ID `1 – 103` (103 cases)
+  - **Firhan:** Test Case ID `104 – 206` (103 cases)
+  - **Ethan:** Test Case ID `207 – 309` (103 cases)
+  - **Paulsen:** Test Case ID `310 – 412` (103 cases)
+- **Full Matrix & Screenshots:** `03_Testing_Scenario.xlsx` (with `Screenshots` sheet), `03_Testing_Scenario.csv`, `03_Testing_Scenario.docx`, and `docs/screenshots/`
 
 ## Summary by Module
 
